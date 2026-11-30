@@ -12,9 +12,10 @@ listing, exit statuses and `--json-schema` behaviour were re-checked on 1.4.0 on
 The CLI updates itself between runs, so record `agy --version` with every run and re-verify
 after a change. Inference uses cached authentication; report an auth error to the caller
 instead of opening an unattended login flow.
-On 2026-11-23, 1.5.11 help and published release notes were checked; `agy models`
-required sign-in, so current catalog and inference checks were blocked. The newer
-behaviors identified below are release-reported, not newly exercised live.
+On 2026-11-30, 1.5.18 help, model listing and `/usage` were rechecked. Bounded
+Hydrogen/high, Sonnet/high and Neon/xhigh JSON smoke requests completed. Their
+envelopes did not echo the effective model or effort. Newer behaviors below are
+release-reported unless explicitly included in these live checks.
 
 ## Model and effort
 
@@ -30,9 +31,11 @@ when exact support is uncertain.
 
 The installed parser advertises `low`, `medium`, `high`, `xhigh`, `max`, while
 the 1.4.0 catalog offered low/medium/high variants (some families only low/high).
-Newer catalogs can offer more: the 1.5.8 release notes add Hydrogen through xhigh
-for specified authentication routes. Discover the active route rather than
-assuming either catalog applies. Parser acceptance is not model support. Do not infer GPT-6.1 Sol
+Newer catalogs can offer more: the 1.5.18 listing here offered Hydrogen and Neon
+at low/medium/high/xhigh, and Sonnet 5.5 at low/medium/high. The 1.5.12/1.5.13
+notes also add Neon for API-key, ADC and enterprise-gateway routes; that does not
+authorize changing authentication or enabling paid API access. Discover the active
+route rather than assuming either catalog applies. Parser acceptance is not model support. Do not infer GPT-6.1 Sol
 availability from a Codex/Cursor catalog or invent model variants. Reject or
 report unsupported pairs rather than silently falling back. Report the selected
 slug and effort separately to the caller.
@@ -52,6 +55,11 @@ headless. `--mode plan` adds planning instructions; don't treat it as an enforce
 read-only boundary.
 The 1.5.7 release notes make Auto the default where available, including headless
 runs without a saved mode. Select the mode explicitly when its behavior matters.
+From 1.5.14, Auto can read outside the workspace without asking; 1.5.16 also
+allows outside-workspace writes inside a version-controlled repository or changes
+that only add content. Sensitive paths, replacement outside repositories, explicit
+ask/deny rules and organization review requirements retain their restrictions.
+Auto therefore does not confine file access to the working directory.
 `--sandbox` restricts terminal execution and does not grant browser/tool approval.
 Use permissions appropriate to the authorized task; don't silently widen global
 allow rules to fix a headless denial. Successful inference alone doesn't establish
@@ -83,6 +91,11 @@ Save `conversation_id` durably as soon as it appears on an `init` event, in
 directory, selected model/effort and active CLI profile. Retain it on timeout,
 cancellation or parser failure; missing later metadata must not erase it.
 Resume that exact ID with `--conversation`, after inspecting partial work.
+From 1.5.16, `-r` and `--resume` are aliases, also advertised by 1.5.18 help.
+Verify the returned `conversation_id` matches the requested ID before accepting a
+resume. The `agy changelog` 1.5.20 entry reports that older headless versions could
+silently start a new conversation for an unknown ID with exit 0; that fix is not
+in the tested 1.5.18 binary. A mismatch is not a successful continuation.
 Read [follow-up.md](references/follow-up.md) for web access or schema-based resume, and
 [structured-output.md](references/structured-output.md) before passing `--json-schema` or
 relying on `structured_output`: a schema Gemini rejects fails every run.
@@ -119,6 +132,10 @@ diagnostic when `--print-timeout` terminates background tasks; without an explic
 timeout print mode waits for that work. Exit 3 alone therefore does not establish
 a provider error. In 1.5.5, shutdown after printing a result is bounded to 30
 seconds; retain the external deadline and require process exit as well as a result.
+The 1.5.13 notes fix JSON/stream-json results retaining an earlier attempt's
+`ERROR` after a successful built-in retry. Assess the terminal envelope after
+retries; an intermediate error is not necessarily the final outcome. This retry
+case was not induced in the 1.5.18 smoke checks.
 
 Return `status`, `exit_code`, `model`, `effort`, `session_id` (conversation ID),
 `usage`, `answer`, `error`, `finished_reason`, and retry/reset timing when reported. In a continued
@@ -146,6 +163,16 @@ Release-reported updates checked 2026-11-23: [1.4.11, 30 October](https://antigr
 [1.5.5, 10 November](https://antigravity.google/docs/changelog/#rel-cli-1.5.5),
 [1.5.7, 12 November](https://antigravity.google/docs/changelog/#rel-cli-1.5.7),
 and [1.5.8, 13 November 2026](https://antigravity.google/docs/changelog/#rel-cli-1.5.8).
+Reviewed 2026-11-30: [1.5.13, 19 November](https://antigravity.google/docs/changelog/#rel-cli-1.5.13),
+[1.5.14, 20 November](https://antigravity.google/docs/changelog/#rel-cli-1.5.14),
+and [1.5.16, 24 November 2026](https://antigravity.google/docs/changelog/#rel-cli-1.5.16).
+`agy changelog` additionally supplied 1.5.17–1.5.20 notes; those include releases
+newer than the installed binary, not evidence that their fixes are installed.
+On 1.5.18, all three named smoke requests returned `MODEL_USE_OK`, exit 0,
+`SUCCESS`, usage and no early-stop reason or denied actions. They used temporary
+workspaces, plan mode, terminal sandboxing and caller/print deadlines. These
+checks establish connectivity and terminal parsing, not app competence, effective
+effort, resume behavior, Auto file permissions or remaining subscription allowance.
 Verified model listing, a `gemini-3.8-flash-high`/`high` JSON success, and invalid
 effort returning exit 1 plus `status: "ERROR"`. Streaming success, `/usage`, and
 a contradictory model/effort pair failing before inference were also verified.
