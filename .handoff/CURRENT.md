@@ -1,52 +1,49 @@
 # Current
 
-Weekly maintenance completed on 2026-11-23. The round robin and daily settings
-remain Sol 6.1/high (xhigh for justified escalation), Sonnet 5.5/high and Gemini 4
-Hydrogen/high. The standalone assessor worked directly; rotation state was not
-advanced. The local Monday 09:00 automation is `weekly-model-and-cli-skill-maintenance`,
-configured for Sol 6.1/xhigh and this checkout.
+Weekly model/CLI maintenance completed on 2026-11-30. Keep the user's round
+robin and daily settings: Sol 6.1/high (xhigh for justified escalation), Sonnet
+5.5/high and Gemini 4 Hydrogen/high. The Sol 6.1/xhigh weekly assessor worked
+directly without delegation or a rotation-state change.
 
-Published changes:
+Published `0bf4256` refreshes Antigravity Auto file-access, resume identity and
+retry-result guidance. `f05c3cb` records restored agy access and exposes exact
+benchmark harness versions in the canonical model reference/dashboard.
+No capability/efficiency figures changed. All six raw rows, means and harness
+versions equal `docs/model-scores/2026-11-23.json`; no new snapshot was needed.
+AA v2.1 remains FrontierCode-AA 2.0, SWE-Atlas-QnA-AA and Terminal-Bench 4.1.
+All 66 chart variants were resolved. Daily high/agy-Sonnet matched rows remain
+absent. Sol 6.2 low/medium/max additions do not establish an improvement over the
+selected Sol 6.1 setting; the retained high/xhigh candidate evidence is unchanged.
 
-- `57f4669`: Antigravity partial-result/timeout contracts, default Auto and review
-  constraints; Claude exact-model refusal-fallback handling and verification limits.
-- `8e64268`: dated weekly discovery/evidence and route limitations; choices retained.
-- `8b0a32e`: Gemini 4 Neon/xhigh candidate scores and a six-row public snapshot at
-  `docs/model-scores/2026-11-23.json`. The five prior configurations are unchanged.
+Installed versions: Codex 0.168.0, Claude Code 2.1.323, agy 1.5.18. Codex/Claude
+read-only discovery confirmed the selected pairs; Codex quota read succeeded.
+Antigravity model listing and /usage now work, superseding last week's sign-in
+block. Bounded Hydrogen/high, Sonnet/high and Neon/xhigh agy smokes all completed
+with expected text, exit 0, SUCCESS and usage. Effective model/effort were not
+echoed. Smoke success establishes connectivity, not app competence or future
+allowance. Native Claude inference was not rerun after its 23 November timeout.
 
-Neon/xhigh beats Hydrogen/xhigh on all three AA v2.1 components, using fewer
-output tokens and slightly less runtime, but higher API cost. Local access and
-Neon/high are unverified. No app trial supports replacing the user's selection.
-Matched public rows remain absent for daily high settings and Sonnet via agy.
+Only cli-antigravity and model-use were audited/reinstalled, across all eight
+configured paths. Pins: cli-antigravity `0bf4256338019dc54464b3ef990b31b3035bd1f6`;
+model-use `f05c3cb769e2d2593c8affc942283c573239655c`. All 56 files, normalized
+skill bodies, supporting bytes, flat names, commit/tree pins and 16 gh listings
+match. Unchanged skills were left alone. gh format validation and static audits
+passed. The Python skill-creator validator still lacks PyYAML; no dependency was
+installed. Existing license/tag-protection advisories remain.
 
-Codex 0.168.0 and Claude 2.1.323 read-only discovery confirmed selected support.
-agy 1.5.11 model discovery required sign-in, blocking both agy route checks and a
-Neon trial. The no-tools Sonnet/high smoke with refusal fallback disabled reached
-startup but timed out after 55 seconds; process group stopped/reaped, no terminal
-result or usage. This does not diagnose quota. No accounts, credits or binaries
-were changed. Cursor/OpenCode had no relevant trigger.
+The read-only dashboard at http://127.0.0.1:48173/ remains healthy and loopback
+only, using the existing listener without repair/restart. Health/home, assessment
+2026-11-30, all four recommendation rows, rotation and all evidence/selection
+tables match canonical sources. All 36 displayed figures and harness versions
+match the retained snapshot. The 42 dashboard tests pass with warnings as errors.
+No hosting code or policy-summary change was needed.
 
-All three changed skills passed gh format validation and explicit skillstrap
-format/static audits, then were installed into all eight configured paths.
-cli-claude and cli-antigravity are pinned to `8e64268`; model-use to `8b0a32e`.
-All 72 files, flat names, reference bytes, normalized source bodies, commit/tree
-pins and all 24 gh listings were verified. Unchanged installed skills were left
-alone. The skill-creator Python validator could not run because PyYAML is absent;
-no dependency was installed. gh validation passed with existing advisory warnings.
+Continue bounded weekly upkeep through skills/model-use/references/maintenance.md.
+Neon/xhigh is an accessible candidate, not a replacement: a competence-based
+change needs an isolated representative app task with acceptance/correction
+checks. Keep exact daily-setting gaps and native-route uncertainty explicit.
+No required user action or failed dashboard check remains.
 
-The read-only dashboard remains at http://127.0.0.1:48173/, reading canonical
-Markdown per request. No hosting code, service configuration or policy summary
-changed. The 42 dashboard tests passed with warnings as errors. Health/home,
-23 November assessment date, all four model/effort/route rows and all 36 score /
-efficiency values passed live checks; one existing loopback listener remains.
-
-The remaining programme is bounded weekly model/CLI upkeep using
-`skills/model-use/references/maintenance.md`. Before a Neon trial, restore agy
-sign-in interactively, rediscover model/effort support and use an isolated app
-task with acceptance checks. Do not infer application competence, effective
-effort or subscription allowance from startup or higher-effort public rows.
-
-Installer design and stable CLI verification scopes are in README.md,
-docs/CLI-SKILLS.md, DECISIONS.md and Git. Eight configured installation roots,
-audited exact pins and destination preflight remain in place. The vision remains
-any GitHub source and every compatible tool, with safety and security foremost.
+The installer and broader skill-distribution programme remain as documented in
+README.md, docs/CLI-SKILLS.md, DECISIONS.md and Git. The separately added Scheduled
+Tasks routing skill (`715c712`) was preserved and was outside this pass's scope.
