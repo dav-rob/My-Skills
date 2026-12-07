@@ -1,6 +1,6 @@
 # Current workhorses
 
-Assessed: 2026-11-30. Current choices combine the user's experience, existing
+Assessed: 2026-12-07. Current choices combine the user's experience, existing
 subscriptions and previously verified CLI access. Published scores and the reasons for
 keeping these settings are below; the choices are not a ranking by benchmark
 score. Recheck discovery when an ID stops working or a recommendation is stale.
@@ -12,25 +12,27 @@ score. Recheck discovery when an ID stops working or a recommendation is stale.
 | Hydrogen worker | `agy`: `gemini-4-hydrogen-high` | `high` | Other eligible worker, then manager |
 | Weekly assessor | `codex`: `gpt-6.1-sol` | `xhigh` | Preserve the previous table and report a blocked maintenance run |
 
-Stronger escalation candidates exposed locally include `gpt-6.2-astra` via
-Codex, `claude-opus-5-5` via Claude and `gemini-4-argon-high` via Antigravity.
-Discovery alone does not establish that an alternative is stronger for the task
-or available under the current plan; verify before selecting it. Escalation
-does not replace the user's interactive manager or add ordinary rotation slots.
+Locally exposed escalation candidates include `gpt-6.2-astra` via Codex and
+`claude-opus-5-5` via Claude. The current Antigravity catalog does not list the
+previously recorded `gemini-4-argon-high`; `gemini-pro-orchestrator-argon` is a
+different configuration, not an exact-model substitute. Discovery alone does
+not establish a stronger alternative or inference availability under the current
+plan. Verify before selecting one. Escalation does not replace the user's
+interactive manager or add ordinary rotation slots.
 
 ## Published scores
 
-Checked 30 November 2026 against the [Artificial Analysis coding-agent board](https://artificialanalysis.ai/agents/coding-agents),
+Checked 7 December 2026 against the [Artificial Analysis coding-agent board](https://artificialanalysis.ai/agents/coding-agents),
 Coding Agent Index v2.1. Scores below are published agent runs, not local test
 results. Higher scores are better; compare models within a column, not raw
 percentages across columns with different tasks and scoring.
 All six retained configurations, raw capability scores, efficiency means and
 harness versions are unchanged from the 23 November public-data snapshot.
-The current chart's 66 variants were resolved, including highlighted references.
-Neon/xhigh remains a public challenger; a local smoke now completes, but no
+The current chart's 69 variants were resolved, including highlighted references.
+Neon/xhigh remains a public challenger; its 30 November smoke completed, but no
 representative app trial or daily high measurement supports changing the choice.
 The source supplies harness versions below, but no evaluation/run dates for
-these rows; 30 November is the retrieval date.
+these rows; 7 December is the retrieval date, not an evaluation date.
 
 ### Coding abilities
 
@@ -86,7 +88,7 @@ We have not assigned made-up weights or estimated tasks per subscription.
 | Sonnet 5.5 / high | The user's trusted app builder; the dashboard implementation also completed with manager review and corrections. Claude and agy offer alternative access routes within one slot. | The published max/fallback run leads the three selected-family reference runs on repository understanding and terminal work; Neon/xhigh exceeds its repository score. Sonnet's larger output-token/time use does not prove high is best or predict its subscription allowance. |
 | Hydrogen / high | The user reports strong practical results and wants regular use of the Gemini subscription. It receives alternating tasks, not just fallback work. | The xhigh reference supplies coding evidence and uses more output tokens than the Sol max run. Different benchmark difficulty prevents treating the columns as ability ratios. High remains a practical starting choice; its exact coding-agent score is unknown here. |
 | Sol 6.2 / high or xhigh | A candidate to trial, not an unannounced replacement for the user's Sol 6.1 choice. | The published rows show a promising lower-token/lower-time option, with different scores by ability. Effort differences and lack of a matched local app trial prevent a blanket upgrade conclusion. |
-| Gemini 4 Neon / xhigh | A public Gemini challenger with a successful bounded local smoke; Hydrogen remains the user's selected worker. The route is accessible, but a representative app trial is still needed for a competence-based replacement. | The same-suite xhigh row beats Hydrogen/xhigh in all three capabilities, with fewer output tokens and slightly less agent time, but higher API cost. It is not evidence for Neon/high or a subscription-budget improvement; no matched local app trial supports replacing Hydrogen. |
+| Gemini 4 Neon / xhigh | A public Gemini challenger with a successful bounded local smoke on 30 November; Hydrogen remains the user's selected worker. The route is accessible, but a representative app trial is still needed for a competence-based replacement. | The same-suite xhigh row beats Hydrogen/xhigh in all three capabilities, with fewer output tokens and slightly less agent time, but higher API cost. It is not evidence for Neon/high or a subscription-budget improvement; no matched local app trial supports replacing Hydrogen. |
 
 Decision for this assessment: keep the selected settings and round robin. A
 credible improvement should be tried on a bounded representative app task with
@@ -96,38 +98,47 @@ that disagreement by relabelling a preference as a benchmark result.
 
 ## Local evidence
 
-The 2026-11-30 pass found Codex 0.168.0 and Claude Code 2.1.323 unchanged;
-agy is now 1.5.18. No binary upgrade or login was performed by maintenance.
-Read-only discovery exposed Sol 6.1/high/xhigh and Sonnet 5.5/high again.
-Codex's quota read succeeded. Antigravity model listing and `/usage` now succeed,
-superseding the 23 November sign-in block. Its catalog includes Hydrogen and Neon
-through xhigh and Sonnet 5.5 through high. Reported allowance is a point-in-time
-provider report, not a prediction of future tasks; no tasks-per-subscription or
-effective-effort measurement was inferred.
+The 2026-12-07 pass found Codex 0.168.0 and Claude Code 2.1.323 unchanged;
+agy was already 1.5.21. Maintenance did not install or upgrade binaries or log in.
+Read-only discovery confirmed Sol 6.1/high/xhigh and Sonnet 5.5/high again.
+Codex's quota read, Claude authentication, and agy model listing and `/usage`
+succeeded. Antigravity still lists Hydrogen and Neon through xhigh and Sonnet 5.5
+through high, but no longer lists the recorded Argon escalation slug above.
+Provider allowance is point-in-time feedback, not a prediction of future tasks;
+no tasks-per-subscription or effective-effort measurement was inferred.
 
-Three bounded JSON requests through agy returned `MODEL_USE_OK`, exit 0,
-`SUCCESS`, usage and no early-stop reason or denied actions: requested
-`gemini-4-hydrogen-high`/high (51 output tokens, 4.46 seconds),
-`claude-sonnet-5-5-high`/high (12, 4.76 seconds), and
-`gemini-4-neon-xhigh`/xhigh (55, 6.17 seconds). Each used a temporary workspace,
-plan mode, terminal sandboxing, a 35-second print timeout and 50-second caller
-deadline. These are smoke timings, not app-task efficiency comparisons.
-The envelopes did not echo effective model/effort; those remain unverified.
-No recommendation changed and no new app benchmark was run.
+Two bounded agy JSON requests returned `MODEL_USE_OK`, exit 0, `SUCCESS`, usage
+and no early-stop reason or denied actions: requested `gemini-4-hydrogen-high`/high
+(142 output tokens, 5.24 seconds) and `claude-sonnet-5-5-high`/high (12, 4.68 seconds).
+A fresh-process Hydrogen resume retained the exact conversation ID, recalled the
+preceding code word and completed in 4.78 seconds with 204 reported output tokens.
+Resume counters can be cumulative; they are not added to the first turn's usage.
+An unknown UUID returned exit 1, `ERROR`, `finished_reason: "error"`, a not-found
+diagnostic and zero reported usage in 0.33 seconds. That error also echoed the
+requested ID: equality alone does not establish a successful resume.
+All checks used temporary workspaces, plan mode, terminal sandboxing, a 35-second
+print timeout and a 50-second caller deadline. The envelopes did not echo effective
+model/effort. These are connectivity/resume checks, not app-efficiency or competence
+measurements. No recommendation changed and no new app benchmark was run.
+Neon/xhigh last completed a bounded smoke on agy 1.5.18 on 30 November (55 output
+tokens, 6.17 seconds); it was not rerun solely to repeat that connectivity check.
 
-The CLI review added Antigravity's release-reported broader Auto file access,
-resume aliases/identity checks and corrected terminal results after retries:
-[1.5.13, 19 November](https://antigravity.google/docs/changelog/#rel-cli-1.5.13),
-[1.5.14, 20 November](https://antigravity.google/docs/changelog/#rel-cli-1.5.14),
-and [1.5.16, 24 November 2026](https://antigravity.google/docs/changelog/#rel-cli-1.5.16).
-The local changelog also reports a headless unknown-ID resume fix in 1.5.20,
-newer than this installed binary; resume behavior was not exercised here.
-Codex releases through [0.172.0, 24 November](https://github.com/openai/codex/releases/tag/rust-v0.172.0)
-and the [Claude changelog through 2.1.332](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21332)
-were reviewed; their newer fixes were not attributed to the installed versions.
-No needed change to their existing invocation guidance was established.
-Cursor/OpenCode had no relevant trigger. Public figures did not change, so the
-six-row snapshot remains `docs/model-scores/2026-11-23.json`.
+The primary `agy changelog` command now supplies notes through 1.5.25, while the
+[public changelog](https://antigravity.google/docs/changelog/#rel-cli-1.5.16)
+still reaches 1.5.16. The 1.5.20 unknown-ID fix is now installed and checked.
+The CLI guide also records newer, uninstalled fixes: 1.5.22 preserves current
+terminal errors instead of an older conversation error, and 1.5.24 prevents
+print/interactive launches from automatically resuming unrelated interrupted
+conversations in the background. Temporary working directories alone do not
+establish isolation from that recovery behavior; it was not induced here.
+[Codex 0.174.0, 4 December](https://github.com/openai/codex/releases/tag/rust-v0.174.0)
+reports read-only resume and `exec` approval-policy fixes; the Codex guide now
+separates those release claims from the older installed binary's verified scope.
+Codex 0.173.0 and the [Claude changelog through 2.1.337](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21337)
+were also reviewed on 7 December; no Claude invocation change was needed.
+Cursor/OpenCode had no relevant trigger. All six retained public score/efficiency/
+harness rows are exactly unchanged, so the snapshot remains
+`docs/model-scores/2026-11-23.json`.
 
 Claude's native route was not rerun after its 23 November no-tools Sonnet/high
 timeout with refusal fallback disabled: startup arrived, but no terminal result
