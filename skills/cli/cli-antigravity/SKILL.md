@@ -12,9 +12,10 @@ listing, exit statuses and `--json-schema` behaviour were re-checked on 1.4.0 on
 The CLI updates itself between runs, so record `agy --version` with every run and re-verify
 after a change. Inference uses cached authentication; report an auth error to the caller
 instead of opening an unattended login flow.
-On 2026-11-30, 1.5.18 help, model listing and `/usage` were rechecked. Bounded
-Hydrogen/high, Sonnet/high and Neon/xhigh JSON smoke requests completed. Their
-envelopes did not echo the effective model or effort. Newer behaviors below are
+On 2026-12-07, 1.5.21 help, model listing and `/usage` were rechecked. Bounded
+Hydrogen/high and Sonnet/high JSON smokes, exact-ID Hydrogen resume and unknown-ID
+rejection passed. Neon/xhigh last passed a smoke on 1.5.18 on 30 November.
+The envelopes did not echo effective model or effort. Newer behaviors below are
 release-reported unless explicitly included in these live checks.
 
 ## Model and effort
@@ -31,7 +32,7 @@ when exact support is uncertain.
 
 The installed parser advertises `low`, `medium`, `high`, `xhigh`, `max`, while
 the 1.4.0 catalog offered low/medium/high variants (some families only low/high).
-Newer catalogs can offer more: the 1.5.18 listing here offered Hydrogen and Neon
+Newer catalogs can offer more: the 1.5.21 listing here offered Hydrogen and Neon
 at low/medium/high/xhigh, and Sonnet 5.5 at low/medium/high. The 1.5.12/1.5.13
 notes also add Neon for API-key, ADC and enterprise-gateway routes; that does not
 authorize changing authentication or enabling paid API access. Discover the active
@@ -93,9 +94,16 @@ cancellation or parser failure; missing later metadata must not erase it.
 Resume that exact ID with `--conversation`, after inspecting partial work.
 From 1.5.16, `-r` and `--resume` are aliases, also advertised by 1.5.18 help.
 Verify the returned `conversation_id` matches the requested ID before accepting a
-resume. The `agy changelog` 1.5.20 entry reports that older headless versions could
-silently start a new conversation for an unknown ID with exit 0; that fix is not
-in the tested 1.5.18 binary. A mismatch is not a successful continuation.
+resume. Before 1.5.20, headless runs could silently start a new conversation for
+an unknown ID with exit 0. On 1.5.21, an unknown UUID returned exit 1, `ERROR`,
+`finished_reason: "error"` and a not-found diagnostic with zero reported usage;
+a valid resume retained its ID and recalled the preceding turn. An error can
+still echo the requested ID, so ID equality alone does not establish success.
+The 1.5.24 changelog reports a separate fix for print/interactive launches
+automatically resuming unrelated interrupted conversations in the background.
+That fix is newer than the tested binary; a temporary working directory alone
+does not establish isolation from saved-session recovery. This behavior was not
+induced in the checks below.
 Read [follow-up.md](references/follow-up.md) for web access or schema-based resume, and
 [structured-output.md](references/structured-output.md) before passing `--json-schema` or
 relying on `structured_output`: a schema Gemini rejects fails every run.
@@ -136,6 +144,10 @@ The 1.5.13 notes fix JSON/stream-json results retaining an earlier attempt's
 `ERROR` after a successful built-in retry. Assess the terminal envelope after
 retries; an intermediate error is not necessarily the final outcome. This retry
 case was not induced in the 1.5.18 smoke checks.
+The 1.5.22 changelog fixes a terminal run error being overwritten by an older
+conversation error in `result.error`. On older versions, preserve exit status,
+`finished_reason`, the envelope and stderr together; do not diagnose the current
+failure from `result.error` alone. This fix is not in the tested 1.5.21 binary.
 
 Return `status`, `exit_code`, `model`, `effort`, `session_id` (conversation ID),
 `usage`, `answer`, `error`, `finished_reason`, and retry/reset timing when reported. In a continued
@@ -166,13 +178,17 @@ and [1.5.8, 13 November 2026](https://antigravity.google/docs/changelog/#rel-cli
 Reviewed 2026-11-30: [1.5.13, 19 November](https://antigravity.google/docs/changelog/#rel-cli-1.5.13),
 [1.5.14, 20 November](https://antigravity.google/docs/changelog/#rel-cli-1.5.14),
 and [1.5.16, 24 November 2026](https://antigravity.google/docs/changelog/#rel-cli-1.5.16).
-`agy changelog` additionally supplied 1.5.17–1.5.20 notes; those include releases
-newer than the installed binary, not evidence that their fixes are installed.
-On 1.5.18, all three named smoke requests returned `MODEL_USE_OK`, exit 0,
-`SUCCESS`, usage and no early-stop reason or denied actions. They used temporary
-workspaces, plan mode, terminal sandboxing and caller/print deadlines. These
-checks establish connectivity and terminal parsing, not app competence, effective
-effort, resume behavior, Auto file permissions or remaining subscription allowance.
+On 2026-12-07, the primary `agy changelog` command supplied notes through 1.5.25;
+the public web changelog still reached 1.5.16. Entries 1.5.22–1.5.25 are newer
+than the installed binary, not evidence that their fixes are installed.
+On 1.5.21, Hydrogen/high and Sonnet/high returned `MODEL_USE_OK`, exit 0,
+`SUCCESS`, usage and no early-stop reason or denied actions. Exact-ID Hydrogen
+resume and unknown-ID rejection also passed as described above. They used
+temporary workspaces, plan mode, terminal sandboxing, a 35-second print timeout
+and a 50-second caller deadline. On 1.5.18, the Neon/xhigh smoke also passed.
+These checks establish connectivity, terminal parsing and the tested resume
+cases, not app competence, effective effort, Auto file permissions, background
+recovery isolation or remaining subscription allowance.
 Verified model listing, a `gemini-3.8-flash-high`/`high` JSON success, and invalid
 effort returning exit 1 plus `status: "ERROR"`. Streaming success, `/usage`, and
 a contradictory model/effort pair failing before inference were also verified.

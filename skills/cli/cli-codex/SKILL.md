@@ -70,6 +70,14 @@ ID and shell-quote each argument, including the working directory; keep the
 programmatic invocation as an argument array. Do not advertise a working resume
 link/command for a run known to lack persisted history.
 
+The [0.174.0 release notes, 4 December 2026](https://github.com/openai/codex/releases/tag/rust-v0.174.0)
+report fixes for read-only restrictions across repeated resumes and for `exec`
+honoring configured approvals and inheriting the saved policy/reviewer on resume
+or fork. Do not attribute those fixes to older binaries. Check confirmed
+permissions before continuing restricted work; preserving a session ID and
+requested flags alone does not verify enforcement. This was a release review,
+not a live restricted-resume test on the local 0.168.0 binary (7 December).
+
 Return a caller result containing `status`, `exit_code`, `model`, `effort`,
 `session_id`, `usage`, `answer`, and `error` (plus `retry_after`/`resets_at` when
 reported). Include `timed_out` or `incomplete` when no terminal success arrives.
