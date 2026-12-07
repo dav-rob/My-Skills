@@ -9,6 +9,8 @@ Create history that lets a future reader understand the pieces of work without r
 
 This skill governs commit organization and delivery. When a user authorizes creating commits, treat that as authorization to push those new commits promptly to the current branch's existing upstream unless the user explicitly requests local-only commits. It does not grant permission to amend, rebase, force-push, or include unrelated changes.
 
+Push very regularly whenever practical. On longer tasks, finish, verify, and push coherent checkpoints throughout the work. Make the end of the task a final check for any authorized commits still waiting to be pushed.
+
 ## Choose commit boundaries
 
 Each commit should represent one coherent outcome or reason for change. Group files that must move together for that outcome to work, even when the resulting commit is substantial. Do not split tightly coupled implementation, tests, migrations, canonical data, or required generated output merely to make commits smaller.
@@ -39,7 +41,7 @@ For each commit:
 3. Run the most relevant verification for that unit, or clearly report why it was not run.
 4. Write an outcome-focused imperative subject. Add a body only when it preserves rationale, constraints, or migration details that are not apparent from the diff.
 5. Commit the unit.
-6. Push the verified commit to the current branch's configured upstream immediately, then continue with the next unit. Regular pushes are part of the workflow so progress remains visible remotely.
+6. Push the verified commit to the current branch's configured upstream as soon as practical, preferably before starting the next unit.
 
 Afterwards, inspect the resulting log, upstream tracking state, and working tree. Report the commits created and pushed, plus any intentionally uncommitted changes.
 
