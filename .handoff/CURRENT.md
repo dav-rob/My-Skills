@@ -1,49 +1,54 @@
 # Current
 
-Weekly model/CLI maintenance completed on 2026-11-30. Keep the user's round
+Weekly model/CLI maintenance completed on 2026-12-07. Preserve the user's round
 robin and daily settings: Sol 6.1/high (xhigh for justified escalation), Sonnet
-5.5/high and Gemini 4 Hydrogen/high. The Sol 6.1/xhigh weekly assessor worked
-directly without delegation or a rotation-state change.
+5.5/high and Gemini 4 Hydrogen/high. The standalone assessment used no worker
+rotation or delegation; local rotation state was untouched.
 
-Published `0bf4256` refreshes Antigravity Auto file-access, resume identity and
-retry-result guidance. `f05c3cb` records restored agy access and exposes exact
-benchmark harness versions in the canonical model reference/dashboard.
-No capability/efficiency figures changed. All six raw rows, means and harness
-versions equal `docs/model-scores/2026-11-23.json`; no new snapshot was needed.
-AA v2.1 remains FrontierCode-AA 2.0, SWE-Atlas-QnA-AA and Terminal-Bench 4.1.
-All 66 chart variants were resolved. Daily high/agy-Sonnet matched rows remain
-absent. Sol 6.2 low/medium/max additions do not establish an improvement over the
-selected Sol 6.1 setting; the retained high/xhigh candidate evidence is unchanged.
+Published `9572de1` documents current CLI resume and terminal-result limits;
+`7b21db0` refreshes model evidence and removes the unavailable Argon escalation
+slug from current candidates. No runtime, dashboard code, binary, account or
+credit settings changed. No other skills were maintained.
 
-Installed versions: Codex 0.168.0, Claude Code 2.1.323, agy 1.5.18. Codex/Claude
-read-only discovery confirmed the selected pairs; Codex quota read succeeded.
-Antigravity model listing and /usage now work, superseding last week's sign-in
-block. Bounded Hydrogen/high, Sonnet/high and Neon/xhigh agy smokes all completed
-with expected text, exit 0, SUCCESS and usage. Effective model/effort were not
-echoed. Smoke success establishes connectivity, not app competence or future
-allowance. Native Claude inference was not rerun after its 23 November timeout.
+Artificial Analysis v2.1 still uses FrontierCode-AA 2.0, SWE-Atlas-QnA-AA and
+Terminal-Bench 4.1. All 69 public chart variants were resolved. All six retained
+raw capability/index/efficiency/harness rows exactly equal the 23 November
+snapshot; no new snapshot was needed. Daily high, Sol 6.1/xhigh, Neon/high and
+agy-Sonnet matched rows remain absent. Retain the choices when evidence is
+inconclusive; smoke success does not establish app competence.
 
-Only cli-antigravity and model-use were audited/reinstalled, across all eight
-configured paths. Pins: cli-antigravity `0bf4256338019dc54464b3ef990b31b3035bd1f6`;
-model-use `f05c3cb769e2d2593c8affc942283c573239655c`. All 56 files, normalized
-skill bodies, supporting bytes, flat names, commit/tree pins and 16 gh listings
-match. Unchanged skills were left alone. gh format validation and static audits
-passed. The Python skill-creator validator still lacks PyYAML; no dependency was
-installed. Existing license/tag-protection advisories remain.
+Installed binaries: Codex 0.168.0, Claude Code 2.1.323, agy 1.5.21. Read-only
+model/effort discovery confirmed selected pairs. Codex quota read, Claude auth,
+and agy models and /usage succeeded. Bounded agy Hydrogen/high and Sonnet/high
+smokes passed; fresh-process Hydrogen resume preserved its ID and recalled a
+code word. Unknown-ID resume returned exit 1, ERROR and zero reported usage.
+Even that error echoed the requested ID, so ID equality alone is insufficient.
+Effective model/effort remain unknown where envelopes omit them. Native Claude
+inference was not rerun after the 23 November incomplete request.
 
-The read-only dashboard at http://127.0.0.1:48173/ remains healthy and loopback
-only, using the existing listener without repair/restart. Health/home, assessment
-2026-11-30, all four recommendation rows, rotation and all evidence/selection
-tables match canonical sources. All 36 displayed figures and harness versions
-match the retained snapshot. The 42 dashboard tests pass with warnings as errors.
-No hosting code or policy-summary change was needed.
+The guides distinguish installed behavior from newer release claims. agy 1.5.22
+fixes stale terminal errors and 1.5.24 fixes unrelated background auto-resume in
+print/interactive launches; neither is installed. Temporary working directories
+alone do not establish isolation from that saved-session recovery. Codex 0.174.0
+fixes read-only resume and exec approval-policy behavior; those restrictions
+were not exercised on local 0.168.0. No upgrade was performed.
 
-Continue bounded weekly upkeep through skills/model-use/references/maintenance.md.
-Neon/xhigh is an accessible candidate, not a replacement: a competence-based
-change needs an isolated representative app task with acceptance/correction
-checks. Keep exact daily-setting gaps and native-route uncertainty explicit.
-No required user action or failed dashboard check remains.
+Only cli-codex, cli-antigravity and model-use were explicitly audited/reinstalled
+through skillstrap into all eight configured paths. All share audited commit pin
+`7b21db039962d85be41f9aa39ae2f812c6276df5`. All 72 files, normalized bodies,
+supporting bytes, flat names, commit/tree pins and 24 gh listings match.
+gh format/static audits, relative links and diff checks passed. The Python
+skill-creator validator still lacks PyYAML; no dependency was installed.
+Existing gh license/tag-protection advisories remain.
 
-The installer and broader skill-distribution programme remain as documented in
-README.md, docs/CLI-SKILLS.md, DECISIONS.md and Git. The separately added Scheduled
-Tasks routing skill (`715c712`) was preserved and was outside this pass's scope.
+The dashboard at http://127.0.0.1:48173/ remains healthy and loopback only on
+its existing listener. Health/home, assessment 2026-12-07, all four recommended
+model/effort rows, repeating rotation, Published scores and Selection reasons
+match canonical sources. All 36 numeric cells and harness versions match the
+snapshot. All 42 dashboard tests pass with warnings as errors. No service repair
+or hosting change was needed. No required user action remains.
+
+Continue bounded weekly upkeep via skills/model-use/references/maintenance.md.
+A competence-based replacement needs a representative isolated app trial with
+observable acceptance/correction checks. Preserve the broader installer and
+skill-distribution programme documented in README.md, DECISIONS.md and Git.

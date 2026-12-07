@@ -1,105 +1,111 @@
-# Handoff — weekly model and CLI maintenance, 30 November 2026
+# Handoff — weekly model and CLI maintenance, 7 December 2026
 
 ## Current objective
 
-This weekly pass is complete. Preserve the user's round robin, daily settings
-and standalone Sol 6.1/xhigh maintenance workflow.
+This pass is complete. Preserve the round robin, daily models/efforts and direct
+Sol 6.1/xhigh weekly assessment. No rotation-state change or delegation occurred.
 
 ## What was done
 
 Published to origin/main:
 
-- `0bf4256`: Antigravity 1.5.18 discovery/smoke scope, broader release-reported
-  Auto file access, resume aliases/ID checks and corrected retry-result handling.
-- `f05c3cb`: restored local agy access, current assessment and exact benchmark
-  harness versions in both published tables. Selection reasons retain Hydrogen.
+- `9572de1`: current Antigravity resume/error limits, verified 1.5.21 resume cases,
+  and release-reported Codex 0.174.0 permission/resume fixes.
+- `7b21db0`: assessment and local evidence, unchanged public scores, and removal
+  of unavailable `gemini-4-argon-high` from current escalation candidates.
 
-No policy, runtime, hosting, binary, account or credit settings were changed.
-Codex 0.168.0 and Claude 2.1.323 are unchanged; agy was already 1.5.18 at discovery.
-Read-only model discovery confirmed Sol 6.1/high/xhigh and Sonnet 5.5/high.
-Codex quota read succeeded; Claude authentication was present. agy models and
-/usage now succeed, so the old sign-in blocker is resolved without a login here.
+All 69 AA chart variants, including RSC references, were resolved. The six retained
+raw score/index/mean/harness rows exactly match docs/model-scores/2026-11-23.json.
+No new numeric snapshot was needed. The suite remains v2.1: FrontierCode-AA 2.0,
+SWE-Atlas-QnA-AA, Terminal-Bench 4.1. No matched daily high, Sol 6.1/xhigh,
+Neon/high or agy-Sonnet row was found. Retrieval is not an evaluation/run date.
+7 December source HTML SHA256:
+`b22f852781fa90940e7ecd1d76a2bb5935fe75acf15457b7280c4ea95bc9f2f8`.
 
-Three temporary-workspace agy JSON smokes completed with MODEL_USE_OK, exit 0,
-SUCCESS, usage and no early-stop reason or denied actions: Hydrogen/high (51
-output tokens, 4.46s), Sonnet/high (12, 4.76s), Neon/xhigh (55, 6.17s). Requested
-full slugs are in models.md. Used plan mode, terminal sandboxing, 35s print and
-50s external deadlines. No effective model/effort was echoed, no app trial ran,
-and no quota or refusal/retry/Auto/resume edge case was induced.
+No binary, account, credit, runtime, installer or hosting change was made.
+Codex/Claude versions remain 0.168.0/2.1.323; agy was already 1.5.21. Read-only
+Codex pagination/quota, Claude initialization/auth and agy models/usage passed.
+The current agy catalog lacks the previously recorded Argon high slug;
+`gemini-pro-orchestrator-argon` is a different configuration, not a substitute.
 
-All six retained AA configurations compare exactly equal to the 23 November
-snapshot, including raw scores, efficiency means and CLI versions. Current suite
-is still v2.1. Resolved all 66 public chart variants, including RSC highlighted
-references. New Sol 6.2 low/medium/max rows do not settle the daily-setting choice;
-kept the focused existing high/xhigh candidate rows. No numeric snapshot churn.
+Bounded agy checks in temporary workspaces used plan mode, terminal sandboxing,
+35s print timeouts and 50s caller deadlines. Hydrogen/high smoke: 142 output
+tokens, 5.24s; Sonnet/high: 12, 4.68s. Both returned MODEL_USE_OK, exit 0, SUCCESS,
+usage and no early-stop reason/denied actions. Fresh-process Hydrogen resume
+retained its exact ID and recalled the code word (204 reported output tokens,
+4.78s). Counters may be cumulative; do not sum them. Unknown-ID rejection took
+0.33s with exit 1, ERROR, finished_reason error and zero reported usage. It also
+echoed the requested ID, so equality alone cannot establish resume success.
+Effective model/effort were not echoed; no app trial or quota exhaustion ran.
 
 ## Current state
 
-All implementation changes are published and installed. Only cli-antigravity and
-model-use changed. Their explicit skillstrap installs passed format/static audits
-and all eight configured destinations. Pins are respectively:
-`0bf4256338019dc54464b3ef990b31b3035bd1f6` and
-`f05c3cb769e2d2593c8affc942283c573239655c`.
-All 56 files, normalized skill bodies, supporting bytes, flat names, commit/tree
-pins and all 16 gh listings were independently verified. gh's grouped CLI preview
-still prints “could not read directory”; actual flat paths and contents passed.
+Only cli-codex, cli-antigravity and model-use were audited and explicitly
+reinstalled through skillstrap into all eight configured paths, pinned to
+`7b21db039962d85be41f9aa39ae2f812c6276df5`. All 72 files, normalized bodies,
+supporting bytes, flat names, commit/tree pins and 24 gh listings match.
+All three Agent Skills format/static safety audits passed. gh grouped CLI
+previews still print “could not read directory”; actual flat paths were verified.
 
-The existing localhost dashboard remains healthy on 127.0.0.1:48173. Health/home,
-assessment 2026-11-30, all four recommendation rows, repeating rotation and all
-evidence/selection tables match canonical sources. All 36 numeric cells and
-harness versions match the snapshot. One existing loopback listener; no service
-restart or hosting code change. All 42 dashboard tests passed with warnings as
-errors. Relative references, gh skill publish . --dry-run and diff checks passed.
+Dashboard health/home passed at http://127.0.0.1:48173/. Served HTML exactly equals
+the canonical live render. Assessment 2026-12-07, four recommendation rows,
+rotation, Published scores/Selection reasons and 36 numeric cells/harness versions
+match the reference/snapshot. Existing single 127.0.0.1 listener PID 2085; no
+repair or restart. All 42 dashboard tests pass with warnings as errors. Relative
+references, gh skill publish . --dry-run and git diff --check passed.
 
-This separate handoff is the final delivery commit. The Scheduled Tasks addition
-`715c712` and other unrelated work were preserved. Rotation state was untouched.
+This handoff is kept in a separate follow-up commit. Unchanged skills and other
+repository work were left alone.
 
 ## Important discoveries
 
-agy 1.5.16 broadens Auto file access; it is not a workspace-only file boundary.
-The local changelog includes 1.5.20 even though the installed binary is 1.5.18:
-its headless unknown-ID resume fix must not be treated as installed. Verify a
-returned conversation ID before accepting a resume. The public web changelog
-currently reaches 1.5.16; distinguish that source from agy changelog.
+The primary agy changelog command now reaches 1.5.25, while the public web page
+still reaches 1.5.16. Installed 1.5.21 includes the tested 1.5.20 unknown-ID fix.
+Uninstalled 1.5.22 fixes result.error being overwritten by an older conversation
+error. Uninstalled 1.5.24 fixes print/interactive launches automatically resuming
+unrelated interrupted conversations in the background. Do not claim a temporary
+cwd alone isolates saved-session recovery; that edge was not induced here.
 
-For AA RSC references, React element arrays expose props at index 3. Resolve
-highlighted-row paths before claiming a setting is absent. No matched daily high,
-Sol 6.1/xhigh, Neon/high or agy-Sonnet benchmark row was recovered. Source retrieval
-dates are known; evaluation/run dates for the selected rows are not supplied.
+Codex 0.174.0 (4 December) reports read-only repeated-resume and exec configured/
+inherited approval-policy fixes. These were not tested on installed 0.168.0.
+Reviewed 0.173.0/0.174.0 releases, Claude changelog through 2.1.337 and current
+help; no Claude edit or Cursor/OpenCode check was warranted.
 
 ## Problems / blockers
 
-No failed dashboard or installation check remains. The skill-creator Python
-validator cannot import PyYAML; no dependency was installed. gh validation and
-skillstrap audits passed with the existing advisory warnings.
+No failed dashboard/install check or required user action remains. skill-creator's
+quick_validate.py cannot import PyYAML; no dependency installed. gh validation
+and audited installs passed with existing license/tag-protection advisories.
+A GitHub releases API request returned 504; official per-release web pages were
+used instead. No push failure occurred.
 
-Native Claude inference was not retested after last week's 55s timeout; successful
-Sonnet via agy does not validate that route. A future competence-based model change
-needs a representative app task; smokes do not establish competence, effective
-effort or subscription efficiency. No required user action remains for this pass.
+Native Claude inference remains unverified after the 23 November 55s timeout.
+agy Sonnet success does not verify that route. Exact effort, future allowance and
+app competence cannot be inferred from these smokes. Neon was not rerun solely
+to repeat its successful 30 November smoke; no recommendation change was proposed.
 
 ## Files currently being worked on
 
-None. Use Git status as authoritative if later work appears.
+None. Trust Git status if subsequent work appears.
 
 ## Relevant recent commits
 
-`0bf4256`, `f05c3cb`; prior evidence snapshot is `8b0a32e` and prior CLI fallback
-contracts are `57f4669`. Existing round-robin/dashboard decisions remain in Git
-and DECISIONS.md.
+`9572de1`, `7b21db0`; previous pass `0bf4256`, `f05c3cb`, `6e85ca1`.
+Retained score snapshot: `8b0a32e` / docs/model-scores/2026-11-23.json.
 
 ## Immediate next steps
 
-On the next run, read automation memory, handoff and Git first. Compare public
-figures with docs/model-scores/2026-11-23.json; last week's six rows were unchanged
-on 30 November. Rediscover installed routes without upgrading binaries. Recheck
-the dashboard after every pass. Test only material route changes or credible
-challengers; a native Claude check may be appropriate if its route changes.
+Read automation memory, handoff and recent Git first. Compare retained public rows
+with the 23 November snapshot; 7 December figures are unchanged. Rediscover local
+versions without upgrading. Test only changed routes or credible challengers.
+Recheck dashboard health and source consistency after every pass. If agy has
+updated, re-evaluate the newer terminal-error and background-recovery fixes;
+do not attribute changelog entries to an older binary.
 
 ## Things not to do / re-investigate
 
-Do not require an agy login based on the superseded 23 November failure. Do not
-replace Hydrogen from a higher-effort public score or a smoke response. Keep
-round robin, CLI failure fallback and provider model fallback distinct. Do not
-silently switch models, exhaust quota, buy credits, enable paid fallback, upgrade
-binaries, reinstall unchanged skills or bypass an installer audit.
+Do not revive the superseded 23 November agy sign-in blocker. Do not silently
+replace Hydrogen, Argon or the weekly assessor. Keep round robin, CLI availability
+fallback and provider model fallback distinct. Do not upgrade binaries, change
+accounts, enable paid fallback, exhaust quota, reinstall unchanged skills or
+bypass a failed installer audit. Do not create a new snapshot for unchanged rows.
