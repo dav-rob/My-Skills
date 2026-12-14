@@ -8,7 +8,7 @@ description: Invoke Claude Code CLI from another AI or script, discover model-sp
 Check `command -v claude`, `claude --version`, `claude --help`, and authentication
 with `claude auth status`. Avoid logging its account-identifying fields.
 The tested binary was 2.1.294 on 2026-10-08.
-Help and initialization discovery were rechecked on 2.1.323 on 2026-11-23;
+Help and initialization discovery were rechecked on 2.1.340 on 2026-12-14;
 the original live verification below retains its own scope.
 
 ## Model and effort discovery
@@ -61,6 +61,13 @@ Pass arguments as an array, close stdin if unused, drain both output streams,
 and enforce an external deadline. Terminate/reap owned children on timeout and
 preserve partial output. Resume the returned `session_id` with `--resume` for
 follow-ups. `--no-session-persistence` sessions cannot be resumed.
+Version 2.1.340 warns when a headless run cannot save its transcript; a returned
+ID alone therefore does not prove persistence. Inspect that diagnostic before
+advertising a resumable session. The [2.1.341 changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21341)
+reports fixes for missing history in `claude -p` resumes and a rolling check that
+stops continuations across accounts/API keys. Those changes are newer than this
+tested binary. Preserve an account-mismatch block; do not bypass it or switch
+accounts to recover an unattended task.
 
 ## Caller feedback
 
@@ -106,6 +113,12 @@ retrying edits, inspect what already changed; respect reported backoff/resets.
 The [official changelog, 2.1.312](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21312)
 documents the refusal-fallback switch; reviewed 2026-11-23. A normal smoke request
 cannot establish refusal handling; no refusal or quota exhaustion was induced.
+On 2026-12-14, 2.1.340 initialization still resolved Sonnet 5.5 with `high`, but
+`claude auth status` returned exit 1 and `loggedIn: false`. No inference or login
+was attempted. Discovery is not authentication; report this native route blocked
+until the user restores login. Sonnet success through agy does not verify it.
+The changelog was reviewed through 2.1.346, whose headless prompt-construction
+failures now exit 1; these newer behaviors were not exercised locally.
 The new Sonnet 5.5/high no-tools smoke with fallback disabled reached startup on
 2.1.323, then timed out at 55 seconds with no terminal result or usage. The owned
 process group was stopped/reaped. Effective effort and current inference success

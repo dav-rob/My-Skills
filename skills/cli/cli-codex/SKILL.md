@@ -33,6 +33,14 @@ codex exec --json -C "$workdir" -m "$model" \
   --sandbox workspace-write -c 'approval_policy="never"' "$prompt" </dev/null
 ```
 
+This command shape was rechecked against 0.168.0 help on 2026-12-14.
+The [0.175.0 notes, 9 December](https://github.com/openai/codex/releases/tag/rust-v0.175.0)
+deprecate `-c`/`--config` and restrict them to legacy keys. On newer binaries,
+rediscover dedicated flags and supported keys rather than assuming every override
+above still applies; keep model, effort and permissions explicit. That release
+also fixes Unix `exec` interruption when an output pipe blocks; continue draining
+both streams and enforcing a caller deadline on every version.
+
 For YOLO work in an environment the user has authorized, replace the sandbox
 and approval options with `--dangerously-bypass-approvals-and-sandbox`.
 For analysis, `--sandbox read-only` is available. The installed version has no
@@ -77,6 +85,9 @@ or fork. Do not attribute those fixes to older binaries. Check confirmed
 permissions before continuing restricted work; preserving a session ID and
 requested flags alone does not verify enforcement. This was a release review,
 not a live restricted-resume test on the local 0.168.0 binary (7 December).
+The [0.177.0 notes, 11 December](https://github.com/openai/codex/releases/tag/rust-v0.177.0)
+also report preserving workspace-metadata sandbox protections on worker resume.
+Neither newer release was installed or exercised in the 14 December review.
 
 Return a caller result containing `status`, `exit_code`, `model`, `effort`,
 `session_id`, `usage`, `answer`, and `error` (plus `retry_after`/`resets_at` when
