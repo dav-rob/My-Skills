@@ -1,0 +1,136 @@
+{
+  "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+  "methodology_url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+  "suite": "Artificial Analysis Coding Agent Index v2.1",
+  "checked_on": "2026-12-14",
+  "retrieved_at_utc": "2026-12-14T08:59:23.536935+00:00",
+  "source_html_sha256": "b648af5a2cab5b57207e6672cbff66a6a50bbec13c1f4fe30fa52cf138acadf4",
+  "extraction": "Public server-rendered Next.js chart props across the same response, including referenced highlighted rows. All 77 distinct configuration objects recovered; retained source fractions before display rounding. No private API.",
+  "labels": {
+    "frontiercode-v2.0": "FrontierCode-AA 2.0",
+    "swe-atlas-qna": "SWE-Atlas-QnA-AA",
+    "terminal-bench-v4": "Terminal-Bench 4.1 (public v2.1 suite label; internal dataset key remains v4)"
+  },
+  "previous_snapshot": "2026-11-23.json",
+  "unchanged_configurations": [
+    "Codex - GPT-6.1 Sol (Max)",
+    "Claude Code - Claude Sonnet 5.5 (Max, Default Fallback)",
+    "Antigravity CLI - Gemini 4 Hydrogen (Xhigh)",
+    "Codex - GPT-6.2 Sol (High)",
+    "Codex - GPT-6.2 Sol (Xhigh)",
+    "Antigravity CLI - Gemini 4 Neon (Xhigh)"
+  ],
+  "notes": [
+    "All six previous raw capability/index/mean/harness rows exactly match the previous snapshot. Only two new challenger configurations are stored here.",
+    "Retrieval date and grading materialization timestamps are not evaluation/run dates; no run dates were supplied for these rows.",
+    "Astra 6.3 is absent from the current local Codex model/list response. No inference or representative app trial was attempted. It does not replace Sol 6.1 or the weekly assessor.",
+    "No matched Sol 6.1/high/xhigh, Sonnet 5.5/high, Hydrogen/high, Neon/high or agy-Sonnet row was recovered.",
+    "Astra high/xhigh efforts and Codex 0.174.0 differ from selected family reference settings and local 0.168.0. API costs and tokens do not establish subscription allowance."
+  ],
+  "rows": [
+    {
+      "configuration": "Codex - GPT-6.3 Astra (High)",
+      "index_score": 0.535786350059737,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.43833005050505,
+        "swe-atlas-qna": 0.497311827956989,
+        "terminal-bench-v4": 0.671717171717172
+      },
+      "mean": {
+        "reward": 0.535786350059737,
+        "costUsd": 2.1484115453991723,
+        "agentWallTimeSec": 631.010697281959,
+        "steps": 53.7948300206365,
+        "inputTokens": 2086539.43930424,
+        "outputTokens": 11818.4099809571,
+        "cacheTokens": 684045.838121654,
+        "cacheHitRate": 0.461328243023593,
+        "totalTokens": 2098357.8492852
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "0.174.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "0.174.0",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "0.174.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "0.174.0",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "0.174.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "0.174.0",
+            "dateReleased": null
+          }
+        }
+      }
+    },
+    {
+      "configuration": "Codex - GPT-6.3 Astra (Xhigh)",
+      "index_score": 0.536161064950581,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.42772398989899,
+        "swe-atlas-qna": 0.524193548387097,
+        "terminal-bench-v4": 0.656565656565656
+      },
+      "mean": {
+        "reward": 0.536161064950581,
+        "costUsd": 3.3477724256660575,
+        "agentWallTimeSec": 862.193126357662,
+        "steps": 66.5978874769197,
+        "inputTokens": 3474015.9199356,
+        "outputTokens": 18574.9012840413,
+        "cacheTokens": 828584.778941756,
+        "cacheHitRate": 0.336936118935022,
+        "totalTokens": 3492590.82121964
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "0.174.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "0.174.0",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "0.174.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "0.174.0",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "0.174.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "0.174.0",
+            "dateReleased": null
+          }
+        }
+      }
+    }
+  ]
+}
