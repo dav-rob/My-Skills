@@ -28,9 +28,10 @@ results. Higher scores are better; compare models within a column, not raw
 percentages across columns with different tasks and scoring.
 The page now supplies 94 distinct configurations across its public chart props.
 The eight retained configurations have unchanged capability scores, displayed
-output/time/API-cost means and harness versions. New Hydrogen/high and Helium
+output/time/API-cost means and harness versions. New Hydrogen/high, Neon/high and Helium
 high/xhigh rows are retained in the 21 December snapshot. Hydrogen/high supplies
-model/effort evidence for a daily choice, but uses agy 1.5.8 rather than our 1.5.30;
+model/effort evidence for a daily choice; both Hydrogen/high and Neon/high use
+agy 1.5.8 rather than our 1.5.30;
 Helium uses reported agy 1.6.0. Astra still uses Codex 0.174.0 rather than our 0.179.0.
 The new snapshot also retains revised Astra cache telemetry; its displayed
 output/time/cost figures did not change. No evaluation/run dates were supplied;
@@ -46,6 +47,7 @@ output/time/cost figures did not change. No evaluation/run dates were supplied;
 | Hydrogen / xhigh / Antigravity 1.5.8 | 36.6% | 60.2% | 60.1% |
 | Sol 6.2 / high / Codex 0.166.0 (candidate) | 38.3% | 50.5% | 53.5% |
 | Sol 6.2 / xhigh / Codex 0.166.0 (candidate) | 40.4% | 51.3% | 57.6% |
+| Gemini 4 Neon / high / Antigravity 1.5.8 (candidate) | 41.4% | 59.4% | 64.6% |
 | Gemini 4 Neon / xhigh / Antigravity 1.5.8 (candidate) | 43.0% | 67.7% | 65.2% |
 | Astra 6.3 / high / Codex 0.174.0 (candidate) | 43.8% | 49.7% | 67.2% |
 | Astra 6.3 / xhigh / Codex 0.174.0 (candidate) | 42.8% | 52.4% | 65.7% |
@@ -53,7 +55,7 @@ output/time/cost figures did not change. No evaluation/run dates were supplied;
 | Gemini Helium / xhigh / Antigravity 1.6.0 (candidate) | 39.7% | 51.1% | 59.6% |
 
 Daily-setting coverage: the retrieved board has no matching rows for Sol 6.1/high
-or xhigh, Sonnet 5.5/high, or Neon/high. Hydrogen/high now has a matching
+or xhigh or Sonnet 5.5/high. Hydrogen/high now has a matching
 model/effort row, with an older harness. Max/xhigh rows are context, not scores
 attributed to high. No matching Sonnet-through-agy row
 was retrieved either. Missing means unknown, not zero. Sonnet's published
@@ -73,6 +75,7 @@ not a change to the main round robin or CLI availability fallback.
 | Hydrogen / xhigh / Antigravity 1.5.8 | 199.1k | 32.1 min | $4.45 |
 | Sol 6.2 / high / Codex 0.166.0 (candidate) | 20.0k | 10.6 min | $0.76 |
 | Sol 6.2 / xhigh / Codex 0.166.0 (candidate) | 26.2k | 12.6 min | $0.90 |
+| Gemini 4 Neon / high / Antigravity 1.5.8 (candidate) | 79.9k | 23.4 min | $4.10 |
 | Gemini 4 Neon / xhigh / Antigravity 1.5.8 (candidate) | 125.6k | 30.5 min | $6.86 |
 | Astra 6.3 / high / Codex 0.174.0 (candidate) | 11.8k | 10.5 min | $2.15 |
 | Astra 6.3 / xhigh / Codex 0.174.0 (candidate) | 18.6k | 14.4 min | $3.35 |
@@ -101,7 +104,7 @@ We have not assigned made-up weights or estimated tasks per subscription.
 | Sonnet 5.5 / high | The user's trusted app builder; the dashboard implementation also completed with manager review and corrections. Its two routes share one slot; native Claude is currently signed out, while agy passed a bounded smoke. | The published max/fallback run leads the three selected-family reference runs on repository understanding and terminal work; Neon/xhigh exceeds its repository score. Sonnet's larger output-token/time use does not prove high is best or predict its subscription allowance. |
 | Hydrogen / high | The user reports strong practical results and wants regular use of the Gemini subscription. It receives alternating tasks, not just fallback work. | The newly retrieved high row scores 37.6/54.6/59.1% and uses less output/time/API cost than Hydrogen/xhigh, with mixed capability changes. This supports retaining high as a practical starting point; the older 1.5.8 harness is not a local competence or allowance measurement. |
 | Sol 6.2 / high or xhigh | A candidate to trial, not an unannounced replacement for the user's Sol 6.1 choice. | The published rows show a promising lower-token/lower-time option, with different scores by ability. Effort differences and lack of a matched local app trial prevent a blanket upgrade conclusion. |
-| Gemini 4 Neon / xhigh | A public Gemini challenger with a successful bounded local smoke on 30 November; Hydrogen remains the user's selected worker. The route is accessible, but a representative app trial is still needed for a competence-based replacement. | The same-suite xhigh row beats Hydrogen/xhigh in all three capabilities, with fewer output tokens and slightly less agent time, but higher API cost. It is not evidence for Neon/high or a subscription-budget improvement; no matched local app trial supports replacing Hydrogen. |
+| Gemini 4 Neon / high or xhigh | A public challenger; high passed a bounded smoke on 21 December and xhigh on 30 November. Hydrogen remains the user's selected worker; no representative app trial supports a replacement. | The newly retrieved high row exceeds Hydrogen/high on all three capabilities with fewer output tokens, but more runtime and higher API cost. Xhigh exceeds Hydrogen/xhigh on all three capabilities too. Both use older agy 1.5.8, and neither establishes subscription savings or local app competence. |
 | Astra 6.3 / high or xhigh | Now offered locally; a bounded high smoke passed on 21 December. No representative app trial ran, so the user's Sol 6.1 choice and weekly assessor stay unchanged. | High exceeds the selected-family reference runs on implementation and terminal work, but trails them on repository understanding. Its lower output/time means accompany higher API cost than Sol 6.1/max. Different efforts/harnesses and no Sol 6.1/high row prevent a matched upgrade conclusion. |
 | Gemini Helium / high or xhigh | A newly offered efficiency candidate; high passed a local smoke. Hydrogen remains the user's choice, and no representative app trial supports a replacement. | High uses less output/time/API cost than Hydrogen/high, but trails its implementation and repository scores while slightly leading terminal work. Xhigh improves implementation but still trails Hydrogen/high on repository understanding, with a different effort and reported 1.6.0 harness. Neither row establishes subscription savings or a blanket capability upgrade. |
 
@@ -140,8 +143,9 @@ the previous response (176 reported output tokens/6.19s); counters may be
 cumulative and are not added. An unknown UUID returned exit 1, `ERROR`, reason
 `error`, not-found and zero usage in 0.71s, while still echoing the ID. These used
 empty temporary workspaces, plan mode, terminal sandboxing, 35s print timeouts
-and 50s caller deadlines. Effective model/effort were not echoed. Neon/xhigh last
-passed a smoke on 30 November. No representative app trial or recommendation
+and 50s caller deadlines. Effective model/effort were not echoed. Neon/high also
+passed the same bounded smoke on 21 December (106 output tokens/7.33s); xhigh last
+passed on 30 November. No representative app trial or recommendation
 replacement ran; connectivity does not establish app competence or allowance.
 
 [Codex 0.178.0, 15 December](https://github.com/openai/codex/releases/tag/rust-v0.178.0)
@@ -166,8 +170,8 @@ trigger and were left unchanged.
 confirms the rollout and reports internal efficiency/parallel-agent results.
 Those use different tasks/harnesses and are not substituted for the AA coding
 scores or for a local app trial. The 21 December public snapshot adds Hydrogen/
-high, Helium/high/xhigh and revised Astra cache telemetry to the earlier retained
-rows. Unmatched Sol 6.1/high/xhigh, Sonnet/high, Neon/high and agy-Sonnet scores
+high, Neon/high, Helium/high/xhigh and revised Astra cache telemetry to the earlier retained
+rows. Unmatched Sol 6.1/high/xhigh, Sonnet/high and agy-Sonnet scores
 remain unknown. Allowance is point-in-time feedback, not a tasks-per-subscription
 forecast; no effective-effort or subscription-budget measurement was invented.
 

@@ -16,11 +16,11 @@
     "2026-12-14.json"
   ],
   "notes": [
-    "Three new relevant rows plus two Astra rows with revised cacheTokens/cacheHitRate. All eight retained capability scores and harness versions are unchanged; output/time/API-cost means agree within floating-point precision.",
+    "Four new relevant rows plus two Astra rows with revised cacheTokens/cacheHitRate. All eight retained capability scores and harness versions are unchanged; output/time/API-cost means agree within floating-point precision.",
     "No evaluation/run dates were supplied. Retrieval and grading timestamps are not evaluation dates.",
-    "Hydrogen/high matches the daily model/effort with older agy 1.5.8. Helium uses reported 1.6.0, not installed 1.5.30; Astra uses 0.174.0, not installed 0.179.0.",
-    "No matched Sol 6.1/high/xhigh, Sonnet/high, Neon/high or agy-Sonnet row was recovered.",
-    "Astra/high and Helium/high are now offered locally and passed bounded no-tools smokes. No app trial or recommendation replacement ran.",
+    "Hydrogen/high matches the daily model/effort with older agy 1.5.8; Neon/high also uses 1.5.8. Helium uses reported 1.6.0, not installed 1.5.30; Astra uses 0.174.0, not installed 0.179.0.",
+    "No matched Sol 6.1/high/xhigh, Sonnet/high or agy-Sonnet row was recovered.",
+    "Astra/high and Helium/high are now offered locally and passed bounded no-tools smokes; Neon/high also passed a bounded smoke. No app trial or recommendation replacement ran.",
     "Missing effective effort/allowance remain unknown. API cost does not measure subscription charge or remaining balance."
   ],
   "rows": [
@@ -42,6 +42,58 @@
         "cacheTokens": 8709605.55484957,
         "cacheHitRate": 0.934803155031101,
         "totalTokens": 9314416.1702509
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        }
+      }
+    },
+    {
+      "configuration": "Antigravity CLI - Gemini 4 Neon (High)",
+      "index_score": 0.551578505484957,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.414184848484848,
+        "swe-atlas-qna": 0.594086021505376,
+        "terminal-bench-v4": 0.646464646464646
+      },
+      "mean": {
+        "reward": 0.551578505484957,
+        "costUsd": 4.0974895299519,
+        "agentWallTimeSec": 1405.87675771152,
+        "steps": 139.607825567503,
+        "inputTokens": 7794476.7082926,
+        "outputTokens": 79877.9021396763,
+        "cacheTokens": 7351753.29415119,
+        "cacheHitRate": 0.930156231835079,
+        "totalTokens": 7874354.61043228
       },
       "cli_versions": {
         "frontiercode-v2.0": {
