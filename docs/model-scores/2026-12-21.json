@@ -1,0 +1,288 @@
+{
+  "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+  "methodology_url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+  "suite": "Artificial Analysis Coding Agent Index v2.1",
+  "checked_on": "2026-12-21",
+  "retrieved_at_utc": "2026-12-21T09:49:55.809229+00:00",
+  "source_html_sha256": "d987a1a6ff2d0f1634b70ecc89ea082f3373dc9e3ab740d06092ba4d8576b602",
+  "extraction": "Public server-rendered Next.js chart props across the same response, including highlighted row objects. All 94 distinct configuration objects recovered. Raw fractions retained; no private API.",
+  "labels": {
+    "frontiercode-v2.0": "FrontierCode-AA 2.0",
+    "swe-atlas-qna": "SWE-Atlas-QnA-AA",
+    "terminal-bench-v4": "Terminal-Bench 4.1 (public v2.1 suite label; internal dataset key remains v4)"
+  },
+  "previous_snapshots": [
+    "2026-11-23.json",
+    "2026-12-14.json"
+  ],
+  "notes": [
+    "Three new relevant rows plus two Astra rows with revised cacheTokens/cacheHitRate. All eight retained capability scores and harness versions are unchanged; output/time/API-cost means agree within floating-point precision.",
+    "No evaluation/run dates were supplied. Retrieval and grading timestamps are not evaluation dates.",
+    "Hydrogen/high matches the daily model/effort with older agy 1.5.8. Helium uses reported 1.6.0, not installed 1.5.30; Astra uses 0.174.0, not installed 0.179.0.",
+    "No matched Sol 6.1/high/xhigh, Sonnet/high, Neon/high or agy-Sonnet row was recovered.",
+    "Astra/high and Helium/high are now offered locally and passed bounded no-tools smokes. No app trial or recommendation replacement ran.",
+    "Missing effective effort/allowance remain unknown. API cost does not measure subscription charge or remaining balance."
+  ],
+  "rows": [
+    {
+      "configuration": "Antigravity CLI - Gemini 4 Hydrogen (High)",
+      "index_score": 0.504098547300967,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.375687626262626,
+        "swe-atlas-qna": 0.545698924731183,
+        "terminal-bench-v4": 0.590909090909091
+      },
+      "mean": {
+        "reward": 0.504098547300967,
+        "costUsd": 2.2436292716943114,
+        "agentWallTimeSec": 1186.36396546106,
+        "steps": 196.818697729988,
+        "inputTokens": 9221648.89315195,
+        "outputTokens": 92767.2770989464,
+        "cacheTokens": 8709605.55484957,
+        "cacheHitRate": 0.934803155031101,
+        "totalTokens": 9314416.1702509
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        }
+      }
+    },
+    {
+      "configuration": "Antigravity CLI - Gemini Helium (High)",
+      "index_score": 0.468800048875855,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.350763131313131,
+        "swe-atlas-qna": 0.459677419354839,
+        "terminal-bench-v4": 0.595959595959596
+      },
+      "mean": {
+        "reward": 0.468800048875855,
+        "costUsd": 1.2708935938235189,
+        "agentWallTimeSec": 829.195283615727,
+        "steps": 115.474448788965,
+        "inputTokens": 4776292.73636907,
+        "outputTokens": 58009.4164494406,
+        "cacheTokens": 4447992.80357337,
+        "cacheHitRate": 0.924537291475911,
+        "totalTokens": 4834302.15281851
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "1.6.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.6.0",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "1.6.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.6.0",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "1.6.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.6.0",
+            "dateReleased": null
+          }
+        }
+      }
+    },
+    {
+      "configuration": "Antigravity CLI - Gemini Helium (Xhigh)",
+      "index_score": 0.501167394373846,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.396789898989899,
+        "swe-atlas-qna": 0.510752688172043,
+        "terminal-bench-v4": 0.595959595959596
+      },
+      "mean": {
+        "reward": 0.501167394373846,
+        "costUsd": 1.7177862539556878,
+        "agentWallTimeSec": 941.643099543825,
+        "steps": 122.226077984142,
+        "inputTokens": 6214111.58284457,
+        "outputTokens": 81608.5648148148,
+        "cacheTokens": 5761377.00124905,
+        "cacheHitRate": 0.923176456346759,
+        "totalTokens": 6295720.14765939
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "1.6.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.6.0",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "1.6.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.6.0",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "1.6.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.6.0",
+            "dateReleased": null
+          }
+        }
+      }
+    },
+    {
+      "configuration": "Codex - GPT-6.3 Astra (High)",
+      "index_score": 0.535786350059737,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.43833005050505,
+        "swe-atlas-qna": 0.497311827956989,
+        "terminal-bench-v4": 0.671717171717172
+      },
+      "mean": {
+        "reward": 0.535786350059737,
+        "costUsd": 2.1484115453991723,
+        "agentWallTimeSec": 631.010697281959,
+        "steps": 53.7948300206365,
+        "inputTokens": 2086539.43930424,
+        "outputTokens": 11818.4099809571,
+        "cacheTokens": 2013510.5589286,
+        "cacheHitRate": 0.965000000000002,
+        "totalTokens": 2098357.8492852
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "0.174.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "0.174.0",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "0.174.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "0.174.0",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "0.174.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "0.174.0",
+            "dateReleased": null
+          }
+        }
+      }
+    },
+    {
+      "configuration": "Codex - GPT-6.3 Astra (Xhigh)",
+      "index_score": 0.536161064950581,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.42772398989899,
+        "swe-atlas-qna": 0.524193548387097,
+        "terminal-bench-v4": 0.656565656565656
+      },
+      "mean": {
+        "reward": 0.536161064950581,
+        "costUsd": 3.3477724256660575,
+        "agentWallTimeSec": 862.193126357663,
+        "steps": 66.5978874769197,
+        "inputTokens": 3474015.9199356,
+        "outputTokens": 18574.9012840413,
+        "cacheTokens": 3352425.36273785,
+        "cacheHitRate": 0.965000000000002,
+        "totalTokens": 3492590.82121964
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "0.174.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "0.174.0",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "0.174.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "0.174.0",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "0.174.0",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "0.174.0",
+            "dateReleased": null
+          }
+        }
+      }
+    }
+  ]
+}
