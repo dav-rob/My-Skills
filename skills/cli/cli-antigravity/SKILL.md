@@ -12,9 +12,10 @@ listing, exit statuses and `--json-schema` behaviour were re-checked on 1.4.0 on
 The CLI updates itself between runs, so record `agy --version` with every run and re-verify
 after a change. Inference uses cached authentication; report an auth error to the caller
 instead of opening an unattended login flow.
-On 2026-12-14, 1.5.25 help, model listing and `agy usage` JSON were rechecked. Bounded
+On 2026-12-21, 1.5.30 help, model listing and `agy usage` JSON were rechecked. Bounded
 Hydrogen/high and Sonnet/high JSON smokes, exact-ID Hydrogen resume and unknown-ID
-rejection passed. Neon/xhigh last passed a smoke on 1.5.18 on 30 November.
+rejection passed. Helium/high also passed a smoke; Neon/xhigh last passed on
+1.5.18 on 30 November.
 The envelopes did not echo effective model or effort. Newer behaviors below are
 release-reported unless explicitly included in these live checks.
 
@@ -30,10 +31,13 @@ that itself, with exit 1 and an `ERROR` envelope before any inference (re-checke
 unless the result states it. Verify the pair with a small non-mutating headless request
 when exact support is uncertain.
 
-The installed parser advertises `low`, `medium`, `high`, `xhigh`, `max`, while
+The 1.5.30 parser advertises `none`, `low`, `medium`, `high`, `xhigh`, `max`, while
 the 1.4.0 catalog offered low/medium/high variants (some families only low/high).
 Newer catalogs can offer more: the 1.5.21 listing here offered Hydrogen and Neon
-at low/medium/high/xhigh, and Sonnet 5.5 at low/medium/high. The 1.5.12/1.5.13
+at low/medium/high/xhigh, and Sonnet 5.5 at low/medium/high. On 21 December,
+1.5.30 also lists Helium at low/medium/high/xhigh, but no longer lists the
+previously seen Argon Orchestrator. An Orchestrator is a different configuration
+from a single model. The 1.5.12/1.5.13
 notes also add Neon for API-key, ADC and enterprise-gateway routes; that does not
 authorize changing authentication or enabling paid API access. Discover the active
 route rather than assuming either catalog applies. Parser acceptance is not model support. Do not infer GPT-6.1 Sol
@@ -101,14 +105,14 @@ a valid resume retained its ID and recalled the preceding turn. An error can
 still echo the requested ID, so ID equality alone does not establish success.
 The 1.5.24 changelog reports a separate fix for print/interactive launches
 automatically resuming unrelated interrupted conversations in the background.
-That fix is included in installed 1.5.25, but this recovery edge was not induced;
+That fix is included in installed 1.5.30, but this recovery edge was not induced;
 a temporary working directory alone does not establish saved-session isolation.
-The newer 1.5.28 notes report falling back to an available default when a resumed
+The 1.5.28 notes report falling back to an available default when a resumed
 conversation's previous model has left the catalog. For an exact-model resume,
 rediscover the ID, pass it explicitly and inspect effective-model metadata when
 available. Missing metadata leaves the effective model unverified. This provider
 fallback is distinct from the manager's round robin and CLI-route failover;
-it was not tested on installed 1.5.25.
+the removed-model edge was not induced on installed 1.5.30.
 Read [follow-up.md](references/follow-up.md) for web access or schema-based resume, and
 [structured-output.md](references/structured-output.md) before passing `--json-schema` or
 relying on `structured_output`: a schema Gemini rejects fails every run.
@@ -152,7 +156,7 @@ case was not induced in the 1.5.18 smoke checks.
 The 1.5.22 changelog fixes a terminal run error being overwritten by an older
 conversation error in `result.error`. On older versions, preserve exit status,
 `finished_reason`, the envelope and stderr together; do not diagnose the current
-failure from `result.error` alone. The fix is included in installed 1.5.25, but
+failure from `result.error` alone. The fix is included in installed 1.5.30, but
 the stale-error case was not induced in the checks below.
 
 Return `status`, `exit_code`, `model`, `effort`, `session_id` (conversation ID),
@@ -164,14 +168,18 @@ From 1.5.22, `agy usage --output-format json` reads allowance without starting a
 conversation; this command was checked on 1.5.25. It returns a CLI-command report,
 not a model-result envelope. Older versions can use `agy --print /usage`.
 The 1.5.28 notes fix absent remaining counts being reported as zero; on older
-versions a zero alone cannot establish exhaustion. Honor explicit limit errors
+versions a zero alone cannot establish exhaustion. The 1.5.29 notes also fix
+interactive quota displays mistaking missing or count-based data for exhaustion;
+1.5.30 fixes empty informational-only usage reports. Honor explicit limit errors
 and preserve missing allowance as unknown. Don't send CLI-handled
 slash commands in `--input-format stream-json`. Treat token usage and remaining
 model quota/credits separately. Classify explicit quota/resource-exhausted,
 rate-limit, context/output limit, invalid-model/effort, invalid request or schema
 (`INVALID_ARGUMENT`, code 400: no retry helps until the request changes), authentication,
 and network errors; preserve unknown errors rather than diagnosing every failure as
-“out of tokens”. Honor reset/backoff and bound retries. Inspect partial edits
+“out of tokens”. From 1.5.28, `NON_RETRYABLE_QUOTA_EXCEEDED` fails immediately
+instead of being retried as transient rate limiting; preserve that distinction.
+Honor reset/backoff and bound retries. Inspect partial edits
 before another attempt; don't induce exhaustion, spend credits or switch accounts
 to test recovery.
 
@@ -188,22 +196,25 @@ and [1.5.8, 13 November 2026](https://antigravity.google/docs/changelog/#rel-cli
 Reviewed 2026-11-30: [1.5.13, 19 November](https://antigravity.google/docs/changelog/#rel-cli-1.5.13),
 [1.5.14, 20 November](https://antigravity.google/docs/changelog/#rel-cli-1.5.14),
 and [1.5.16, 24 November 2026](https://antigravity.google/docs/changelog/#rel-cli-1.5.16).
-On 2026-12-07, the primary `agy changelog` command supplied notes through 1.5.25;
-the public web changelog still reached 1.5.16. Entries 1.5.22–1.5.25 are newer
-than the binary installed at that review, not evidence of then-installed fixes.
-On 2026-12-14, installed 1.5.25 includes those entries; `agy changelog` now reaches
-1.5.30 while the public page still reaches 1.5.16. In 1.5.25, user/workspace
-`PreToolUse` execution errors fail open; an intentional hook denial must exit 0
-with `{"decision":"deny"}`. Organization-required hooks remain fail-closed.
-Do not treat a broken local hook as an enforced tool restriction.
-On 1.5.25, Hydrogen/high and Sonnet/high returned `MODEL_USE_OK`, exit 0,
-`SUCCESS`, usage and no early-stop reason or denied actions. Exact-ID Hydrogen
-resume and unknown-ID rejection also passed as described above. They used
-temporary workspaces, plan mode, terminal sandboxing, a 35-second print timeout
-and a 50-second caller deadline. On 1.5.18, the Neon/xhigh smoke also passed.
-These checks establish connectivity, terminal parsing and the tested resume
-cases, not app competence, effective effort, Auto file permissions, background
-recovery isolation or remaining subscription allowance.
+Reviewed 2026-12-21 against the primary `agy changelog` and
+[public changelog](https://antigravity.google/docs/changelog/#rel-cli-1.5.30),
+which now both reach 1.5.30 (12 December). Installed 1.5.30 includes the earlier
+terminal-error, background-resume and quota-display fixes; the edge cases were
+not induced. In 1.5.25, user/workspace `PreToolUse` execution errors fail open;
+intentional denial must exit 0 with `{"decision":"deny"}`. Organization-required
+hooks remain fail-closed. The 1.5.27 notes fix hook denials on tools lacking static
+permission resources; 1.5.30 makes exit-0 JSON with no `decision` use normal
+permission checks. A broken local hook is not an enforced restriction.
+On 1.5.30, Hydrogen/high, Sonnet/high and Helium/high returned `MODEL_USE_OK`,
+exit 0, `SUCCESS`, usage and no early-stop reason or denied actions. Output tokens/
+wall seconds: 114/9.49, 12/9.75 and 93/5.15. Exact-ID Hydrogen resume recalled the
+previous response (176 reported output tokens/6.19s; counters may be cumulative).
+An unknown UUID returned exit 1, `ERROR`, reason `error`, not-found and zero usage
+in 0.71s, while still echoing the ID. Checks used empty temporary workspaces,
+plan mode, terminal sandboxing, 35s print timeouts and 50s caller deadlines.
+Effective model/effort were not echoed. These checks establish connectivity and
+tested resume cases, not app competence, file permission enforcement, background
+recovery isolation or future subscription allowance.
 Verified model listing, a `gemini-3.8-flash-high`/`high` JSON success, and invalid
 effort returning exit 1 plus `status: "ERROR"`. Streaming success, `/usage`, and
 a contradictory model/effort pair failing before inference were also verified.

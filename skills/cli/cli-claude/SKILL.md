@@ -8,7 +8,7 @@ description: Invoke Claude Code CLI from another AI or script, discover model-sp
 Check `command -v claude`, `claude --version`, `claude --help`, and authentication
 with `claude auth status`. Avoid logging its account-identifying fields.
 The tested binary was 2.1.294 on 2026-10-08.
-Help and initialization discovery were rechecked on 2.1.340 on 2026-12-14;
+Help and initialization discovery were rechecked on 2.1.353 on 2026-12-21;
 the original live verification below retains its own scope.
 
 ## Model and effort discovery
@@ -65,9 +65,17 @@ Version 2.1.340 warns when a headless run cannot save its transcript; a returned
 ID alone therefore does not prove persistence. Inspect that diagnostic before
 advertising a resumable session. The [2.1.341 changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21341)
 reports fixes for missing history in `claude -p` resumes and a rolling check that
-stops continuations across accounts/API keys. Those changes are newer than this
-tested binary. Preserve an account-mismatch block; do not bypass it or switch
-accounts to recover an unattended task.
+stops continuations across accounts/API keys. Those fixes are included in the
+2.1.353 binary discovered on 21 December, but resume was not tested. Preserve
+an account-mismatch block; do not bypass it or switch accounts to recover an
+unattended task.
+The [2.1.348 changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21348)
+also stops a subscription chat continuing on a Console API
+key. Do not add `--allow-account-switch` or fork onto paid API access as an
+unattended recovery step. In 2.1.353 help, `--system-prompt-snapshot on` is the
+default for ordinary headless sessions: resumes reuse the recorded system prompt,
+including original `--append-system-prompt` text, until compaction. Do not assume
+new prompt flags changed a resumed system prompt; pass task follow-ups as messages.
 
 ## Caller feedback
 
@@ -80,6 +88,10 @@ root object/array before selecting the terminal result. Require process exit 0,
 Parse `result`, `errors`, `terminal_reason`, `api_error_status`, `stop_reason`,
 `permission_denials`, `usage`, `modelUsage`, and `session_id` where supplied.
 Missing terminal output is `incomplete`; timeout is `timed_out`, not success.
+From 2.1.353, JSON results can also include `earlier_results` when background work
+starts another turn. Keep earlier answers separate from the final terminal result.
+That release reports fixes for empty fallback-model results and missing structured
+output after later turns; those cases were not induced locally.
 
 Streaming can emit `system/api_retry` with error category, status, attempt,
 `retry_delay_ms` and retry limit. Relay retry progress, not premature success.
@@ -113,12 +125,13 @@ retrying edits, inspect what already changed; respect reported backoff/resets.
 The [official changelog, 2.1.312](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21312)
 documents the refusal-fallback switch; reviewed 2026-11-23. A normal smoke request
 cannot establish refusal handling; no refusal or quota exhaustion was induced.
-On 2026-12-14, 2.1.340 initialization still resolved Sonnet 5.5 with `high`, but
+On 2026-12-21, 2.1.353 initialization still resolved Sonnet 5.5 with `high`, but
 `claude auth status` returned exit 1 and `loggedIn: false`. No inference or login
 was attempted. Discovery is not authentication; report this native route blocked
 until the user restores login. Sonnet success through agy does not verify it.
-The changelog was reviewed through 2.1.346, whose headless prompt-construction
-failures now exit 1; these newer behaviors were not exercised locally.
+The [changelog through 2.1.353](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21353)
+was reviewed, including 2.1.352 headless resume/history and final-answer fixes.
+These behaviors were not exercised while authentication remains blocked.
 The new Sonnet 5.5/high no-tools smoke with fallback disabled reached startup on
 2.1.323, then timed out at 55 seconds with no terminal result or usage. The owned
 process group was stopped/reaped. Effective effort and current inference success

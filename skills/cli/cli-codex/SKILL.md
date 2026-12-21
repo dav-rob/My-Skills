@@ -28,12 +28,18 @@ When no preference was given, use the configured/default choice and report it.
 ## Run and supervise
 
 ```sh
-codex exec --json -C "$workdir" -m "$model" \
+codex exec --json --no-subagents -C "$workdir" -m "$model" \
   -c "model_reasoning_effort=\"$effort\"" \
   --sandbox workspace-write -c 'approval_policy="never"' "$prompt" </dev/null
 ```
 
-This command shape was rechecked against 0.168.0 help on 2026-12-14.
+On 2026-12-21, 0.179.0 help and bounded Sol 6.1/high and Astra 6.3/high
+read-only smokes confirmed this model/effort and legacy approval-key syntax.
+`--no-subagents` requests no subagent tools for the worker; the help warns that
+`features.multi_agent_v2` can take precedence. Tell the worker not to delegate
+and inspect actual activity. Omit the flag when subagents are authorized.
+Discovery now offers Astra 6.3,
+but its default effort is `low`; pin a requested effort rather than inheriting it.
 The [0.175.0 notes, 9 December](https://github.com/openai/codex/releases/tag/rust-v0.175.0)
 deprecate `-c`/`--config` and restrict them to legacy keys. On newer binaries,
 rediscover dedicated flags and supported keys rather than assuming every override
@@ -51,6 +57,8 @@ resume the captured ID rather than whichever unrelated session happens to be las
 
 Pass arguments as an array from a program. Close stdin when supplying a positional
 prompt; alternatively send the prompt on stdin with `-` and close it after writing.
+In 0.179.0, piped input accompanying a positional prompt is appended as a
+`<stdin>` block; an open pipe still prevents the turn from starting.
 Capture stdout and stderr separately. Keep stderr for failures and diagnostics.
 Set a caller deadline appropriate to the task; on timeout terminate and reap the
 process and any children it owns. A start event or partial answer is not completion.
@@ -88,6 +96,10 @@ not a live restricted-resume test on the local 0.168.0 binary (7 December).
 The [0.177.0 notes, 11 December](https://github.com/openai/codex/releases/tag/rust-v0.177.0)
 also report preserving workspace-metadata sandbox protections on worker resume.
 Neither newer release was installed or exercised in the 14 December review.
+Both fixes are included in the 0.179.0 binary found on 21 December, but restricted
+resume was not exercised. The [0.179.0 notes, 17 December](https://github.com/openai/codex/releases/tag/rust-v0.179.0)
+also report read-only symlink and unsandboxed-retry approval fixes; the no-tools
+smokes do not establish their enforcement.
 
 Return a caller result containing `status`, `exit_code`, `model`, `effort`,
 `session_id`, `usage`, `answer`, and `error` (plus `retry_after`/`resets_at` when
@@ -116,3 +128,12 @@ persistence and retention on interruption were checked with fake CLI events;
 saved-run commands were checked against local resume help and persisted history.
 Those checks did not execute a live mutating follow-up.
 Quota/context exhaustion was not induced.
+On 2026-12-21, 0.179.0 app-server model discovery (nine models, no next page)
+and quota lookup passed. Ephemeral, no-subagent Sol 6.1/high and Astra 6.3/high
+smokes returned `MODEL_USE_OK`, exit 0, `turn.completed`, usage and no terminal
+error from empty temporary workspaces. Output usage was seven tokens each;
+wall times were 7.42s and 8.19s. Effective model/effort were not echoed by these
+JSONL events. These are route checks, not app competence or allowance measures.
+The [0.178.0 notes, 15 December](https://github.com/openai/codex/releases/tag/rust-v0.178.0)
+add JSON tool/hook/subagent events and warning labels. Preserve progress and
+warnings without mistaking them for terminal failures or successful completion.

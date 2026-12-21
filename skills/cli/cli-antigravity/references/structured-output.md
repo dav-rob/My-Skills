@@ -32,6 +32,14 @@ Accepted in the same checks: type lists containing `"null"`, `maxLength`,
 `additionalProperties: false`, `required`, and string enums without `null`. Other keywords
 (`$ref`, `pattern`, `oneOf` and so on) were not tested; probe rather than assume.
 
+## External references in newer versions
+
+The 1.5.29 notes, reviewed on 2026-12-21 via `agy changelog`, block external
+`file://`, relative-path and remote `$ref`/`$schema` loads. Embedded metaschemas
+and internal `#/$defs/...` references remain supported by that release claim.
+Use a self-contained schema and validate it with the selected model; these
+reference cases were not exercised on the installed 1.5.30 binary.
+
 ## Nullable fields
 
 Gemini does not read "nullable and required" as "may be null". With the null removed from
