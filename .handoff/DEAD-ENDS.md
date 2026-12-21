@@ -56,3 +56,11 @@ response; object-only extraction omitted Neon/xhigh and other public variants.
 Conclusion: Resolve references such as `$31:props:children:props:rows:N` before
 claiming a configuration is absent. Keep raw fractions and provenance in the
 selected dated snapshot; do not invent scores for still-missing daily settings.
+
+What was tried: Inferring missing daily-effort benchmark rows from a long console
+summary of recovered chart objects.
+Why: Keep the public-data review bounded.
+What happened: Output truncation hid Neon/high; a final structured model/effort
+filter found it. The reference and snapshot were corrected in `89ef1b3`.
+Conclusion: Check coverage against the saved structured rows, tolerating null
+model/effort metadata. Truncated display output cannot establish absence.
