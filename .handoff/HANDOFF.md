@@ -1,127 +1,141 @@
-# Handoff — weekly model and CLI maintenance, 21 December 2026
+# Handoff — weekly model and CLI maintenance, 28 December 2026
 
 ## Current objective
 
 Pass complete. Preserve Sol 6.1/high (xhigh for justified escalation), Sonnet
-5.5/high, Hydrogen/high and the direct Sol 6.1/xhigh weekly assessor. No delegation
-or rotation-state change occurred.
+5.5/high, Hydrogen/high and direct Sol 6.1/xhigh weekly assessment. No delegation,
+rotation-state changes, binary/dependency upgrades, login/account changes, paid
+fallback or unrelated skill edits.
 
 ## What was done
 
 Published normally to origin/main:
 
-- `602e666`: Codex 0.179.0/Claude 2.1.353/agy 1.5.30 workflow compatibility,
-  headless completion/resume/allowance guidance and current route checks.
-- `1cfa7f9`: daily Hydrogen/high and new Helium high/xhigh public evidence.
-- `89ef1b3`: Neon/high coverage correction after a structured final audit found
-  the row missed in a truncated console summary; includes a bounded high smoke.
+- `dee9fc3`: Codex dedicated effort flag and approval-default guidance; Claude
+  alias migration while keeping explicit 5.5; agy effort, standalone/shared-server,
+  hard-quota and headless lifecycle compatibility.
+- `99d7730`: current capability/efficiency tables and selection reasons, plus
+  eight-row `docs/model-scores/2026-12-28.json` public-data delta.
 
-No recommendations changed. AA Coding Agent Index v2.1 still comprises
-FrontierCode-AA 2.0, SWE-Atlas-QnA-AA and Terminal-Bench 4.1. All 94 unique
-configuration objects were recovered from public RSC chart props. Eight retained
-capability scores/harness versions are unchanged; displayed output/time/API-cost
-means are unchanged. Astra cacheTokens/cacheHitRate changed. New
-`docs/model-scores/2026-12-21.json` stores six rows: Hydrogen/high, Neon/high,
-Helium/high/xhigh and revised Astra/high/xhigh, referring to the previous snapshots.
-Source SHA256: `d987a1a6ff2d0f1634b70ecc89ea082f3373dc9e3ab740d06092ba4d8576b602`.
-No evaluation/run dates were supplied; retrieval is not a run date.
+AA v2.1 benchmarks unchanged: FrontierCode-AA 2.0, SWE-Atlas-QnA-AA and
+Terminal-Bench 4.1. Recovered 107 configurations from 109 chart objects, with no
+conflicting duplicate scores/means/versions. Source HTML SHA256:
+`d9e482824f2b447e7b4a21157151ba9b44eea7df47eee76a28b23b43b1469d69`.
+Compare the November base, December 14, December 21 and new December 28 snapshots.
 
-Hydrogen/high: 37.6/54.6/59.1% implementation/repository/terminal, 92.8k output,
-19.8min, $2.24 API/task. Neon/high: 41.4/59.4/64.6%, 79.9k, 23.4min, $4.10.
-Both use agy 1.5.8. Helium/high: 35.1/46.0/59.6%, 58.0k, 13.8min, $1.27;
-xhigh: 39.7/51.1/59.6%, 81.6k, 15.7min, $1.72, reported agy 1.6.0.
-Different efforts/harnesses, API pricing and subscription allowance remain distinct.
-Daily Sol 6.1/high/xhigh, Sonnet/high and agy-Sonnet matched rows remain absent.
+Neon/high repository understanding changed to 59.7%; Neon/xhigh terminal work is
+65.7%, with reported API cost now $9.96/task. Hydrogen capability scores stay;
+updated high output/time/API cost: 93.0k/19.0min/$2.25, xhigh: 198.0k/32.0min/$4.42.
+No explanation for each board revision or evaluation/run dates was supplied.
+
+Added selected fallback-enabled Sonnet 5.6 high/max and Opus 5.6 high/xhigh.
+Implementation/repository/terminal percentages: Sonnet high 51.1/51.6/58.1,
+max 49.9/54.3/67.7; Opus high 53.7/57.8/64.6, xhigh 54.5/58.1/66.7.
+Output/minutes/API dollars: 39.9k/17.6/1.00, 145.5k/42.1/3.93,
+37.2k/18.2/2.06, 59.8k/24.3/3.11 respectively. These are not pure-model results.
+AA reports Claude 2.1.351 for Sonnet and 2.1.348 for Opus, earlier than the public
+2.1.354 rollout on 21 December. Preserve reported versions; do not invent dates.
+Matched daily Sol/high/xhigh, Sonnet 5.5/high and agy-Sonnet remain unscored.
 
 ## Current state
 
-No binaries/dependencies deliberately installed/upgraded, accounts changed, credits
-bought or paid fallback enabled. Codex app-server returned nine models in one page,
-including newly offered Astra 6.3, whose default effort is low. Sol/high/xhigh and
-Sonnet/high discovery pass. Codex quota and agy models/usage JSON reads pass.
-Native Claude auth exit 1/loggedIn false; no inference or unattended login attempted.
-Its configured agy Sonnet alternative works. agy lists Helium at low through xhigh;
-neither old Argon single-model nor Argon Orchestrator is listed.
+Local versions: Codex 0.180.0, Claude 2.1.358, agy 1.6.1. Read-only Codex model
+and quota discovery pass: nine models/no next page, Sol/high/xhigh supported;
+Astra 6.3 defaults low and now advertises persistent as well. Claude initialization
+resolves `sonnet`/`opus` to exact 5.6 IDs with low through max effort, but auth
+returns exit 1/loggedIn false. No native inference/login attempted. Pin the user's
+`claude-sonnet-5-5` choice rather than inheriting migration. agy offers Sonnet 5.5
+through high and Hydrogen/Neon/Helium through xhigh; no Sonnet 5.6. Model listing
+and usage JSON return successfully. Missing effective effort/allowance is unknown.
 
-Sol/high and Astra 6.3/high smokes: MODEL_USE_OK, exit 0, turn.completed, usage,
-no terminal error; seven output tokens each, 7.42s/8.19s. Codex ephemeral,
-no-subagent request, read-only sandbox, legacy never-approval key, 50s deadline.
-Skill-icon/state-database warnings were non-terminal. No tool events or cwd changes.
-agy Hydrogen/high, Sonnet/high, Helium/high and Neon/high: MODEL_USE_OK, exit 0,
-SUCCESS, usage, no early-stop reason/denials. Output tokens/wall seconds:
-114/9.49, 12/9.75, 93/5.15, 106/7.33. Fresh-process Hydrogen resume recalled the
-previous response with the same ID: 176 reported output tokens/6.19s (possibly
-cumulative). Unknown UUID: exit 1, ERROR/reason error/not-found, zero usage/0.71s;
-still echoed the requested ID. Empty temp cwd, plan mode, terminal sandbox,
-35s print/50s caller deadlines. Effective model/effort were not echoed by result
-events. These are route checks, not app competence. No representative app trial ran.
+Sol/high no-tools smoke: new `--effort high`, exit 0/turn.completed/MODEL_USE_OK,
+7 output tokens/5.08s, no tool events/cwd changes. Ephemeral, no-subagent request,
+read-only sandbox, legacy never-approval key, 50s caller deadline. This validates
+invocation, not restricted resume or permission enforcement.
 
-Only cli-codex, cli-claude, cli-antigravity and model-use were explicitly audited/
-reinstalled through skillstrap across eight configured paths. Four format/static
-audits passed. All 88 files, normalized bodies/supporting bytes, flat names,
-commit/tree pins and 32 gh listing entries pass. Codex/Claude pin:
-`1cfa7f9d12a2608a9ede19bf72ff7edd43c5049f`; Antigravity/model-use:
-`89ef1b30db7aec4d29161b21190256a089535ed1`. The different pins are intentional;
-unchanged Codex/Claude bodies were not reinstalled after the evidence correction.
+agy 1.6.1 Hydrogen/high and Sonnet 5.5/high: exit 0/SUCCESS/MODEL_USE_OK, no
+stop reason or denied actions. Output tokens/wall seconds: 199/6.68, 12/4.85.
+Fresh-process exact-ID Hydrogen resume recalled the prior response: 264/4.86
+(counters may be cumulative; not added). Unknown UUID: exit 1/ERROR/reason error,
+not-found/zero usage, 0.41s; still echoes ID. Empty temp cwd, --no-server, plan mode,
+terminal sandbox, 35s print/50s caller bounds. Effective model/effort not echoed.
+No app trial ran; Astra/Helium/Neon high smokes last passed on 21 December.
+
+Only cli-codex, cli-claude, cli-antigravity and model-use were explicitly audited
+and reinstalled by skillstrap, all eight configured paths. All four pin
+`99d7730d313dc35f3fd22f388d1989c274ab0942`. All 88 files, normalized bodies,
+support bytes, flat names, source tree/commit pins and 32 gh listing entries pass.
+Codex tree: f441dbc76ca8afea33dd1d35c0c41fbe99b09d10;
+Claude: 9138d16e56508ae440c1c9e673e926c61f35612f;
+agy: 1298adcfa166d0c3d8369ad940c343e5e2faaeaf;
+model-use: 1edd54ea88f16f632c626ca5b5a259ed82704ee7.
 
 ## Important discoveries
 
-Codex legacy effort/approval overrides still work on 0.179.0 despite deprecation.
-`--no-subagents` can be overridden by multi_agent_v2 per help; require no delegation
-in the assignment and assess actual activity. Piped stdin accompanying a prompt
-is appended, so close it before waiting. Release review through 0.179.0 includes
-JSON progress/warning events and permission fixes, not live enforcement validation.
-Claude 2.1.353 introduces earlier_results; help describes system-prompt snapshot
-reuse on resume. Account-switch/API migration flags are not unattended recovery.
-Current fixes are installed but untested while signed out.
-agy public changelog now reaches 1.5.30, matching the command. Installed 1.5.28–30
-include removed-model default fallback, non-retryable quota handling, quota display,
-hook and external schema-reference fixes. Do not conflate model substitution,
-CLI failover and round robin; missing effective metadata remains unknown.
+Codex 0.180.0 adds dedicated --effort (also in resume help), explicit reviewer,
+web-search/memory controls and new eligible workspace-write approval defaults.
+Legacy never-approval override still works in the no-tools smoke; enforcement
+was not tested. Claude 2.1.354 changes most aliases and saved picks to 5.6 with
+medium defaults; explicit IDs/settings remain important. Its schema/content-filter
+and background worktree/resume fixes were reviewed, not exercised while signed out.
+
+Primary agy changelog reaches 1.6.4, but local is 1.6.1 and public docs still
+stop at CLI 1.5.30. Later release dates unavailable. Installed changes include
+server-configured effort defaults, shared-server/no-server selection, hard
+third-party quota classification, print cancellation cleanup and queued follow-up
+model/config fixes. Those failure edges were not induced. Do not treat newer
+changelog entries as installed behavior. Cursor/OpenCode had no relevant trigger.
 
 ## Problems / blockers
 
-Native Claude still needs user login. Do not diagnose the old November timeout as
-exhausted quota or retry inference before auth changes. Astra and Helium now pass
-smokes but have no representative local app assessment; do not replace workhorses.
-skill-creator quick_validate.py still cannot import PyYAML. No dependency installed;
-GitHub format dry-run, relative links and installer format/static audits passed.
-Existing license/tag-protection advisories and grouped CLI preview directory warnings
-remain; actual flat copies and listings pass.
+Native Claude requires user login. Its agy Sonnet 5.5 alternative works; 5.6
+challengers have no available native inference/app trial. Do not retry the old
+November timeout or diagnose it as quota. skill-creator quick_validate.py still
+cannot import PyYAML; no dependency installed. GitHub format dry-run, relative
+links and installer format/static audits pass. Existing license/tag advisories
+and grouped CLI preview warnings persist; actual flat files/listings pass.
 
-The first Antigravity install hit a 180s caller timeout, partially updating the first
-destination (including inconsistent support bytes). No owned processes remained.
-One full audited retry completed in 37.39s; model-use installed in 40.24s. All copies
-were subsequently verified. No partial installation or push failure remains.
+Claude install first passed audit and completed three destinations, then hit a
+GitHub blob connection reset in destination four (its pin was already updated).
+Inspected all partial pins/references and found no remaining install process.
+One full audited retry passed in 13.53s; Codex 15.72s, agy 14.01s, model-use 14.36s.
+All final copies verified. No partial install, failed push or dashboard blocker
+remains. Original failure and retry logs were retained in the run's temporary
+weekly-model-20261228 directory; do not rely on temporary logs for durable state.
 
 ## Validation and dashboard
 
-All 42 dashboard tests passed with warnings as errors. Dashboard /healthz and home
-pass; exact served HTML equals canonical rendering. Assessment 2026-12-21, all four
-recommendations, repeating rotation, 12 public configurations, 72 displayed numeric
-cells, harness versions and seven reason rows match. One existing 127.0.0.1 listener
-PID 1940; no repair/restart. No installer/runtime or dashboard-code change required
-a broader suite. GitHub publish dry-run, relative links and diff checks pass.
+All 42 dashboard tests pass with warnings as errors. All 16 public configurations,
+96 numeric cells/harness labels, eight current snapshot rows and nine selection
+reasons checked. Four recommendations and canonical skill/rotation unchanged.
+Final /healthz and home pass; served HTML exactly equals canonical rendering,
+assessment 2026-12-28. One 127.0.0.1 listener PID 1222; no restart/repair or service-log
+inspection needed. No dashboard code or installer/runtime behavior changed.
+GitHub format dry-run, relative links and diff checks pass. Test bytecode removed.
 
 ## Files currently being worked on
 
-None after this separate handoff commit; trust Git status for later work.
+None after this separate handoff commit; trust live Git status for later work.
 
 ## Relevant recent commits
 
-`602e666`, `1cfa7f9`, `89ef1b3`; previous handoff `acba749`.
+`dee9fc3`, `99d7730`; previous handoff `4fe5a1c`.
 
 ## Immediate next steps
 
-Read memory/handoff/Git first. Compare November base, 14 December delta and latest
-21 December snapshot; do not miss the new Neon/high row. Discover installed versions
-without upgrading. Recheck native Claude auth once on a later run. Test changed
-routes or credible challengers with bounds; retain choices absent app evidence.
-Verify dashboard health and canonical content every pass, including no-change passes.
+Read memory/handoff/Git. Compare all four retained snapshot dates; recover chart
+objects and check structured coverage rather than truncated console text. Discover
+local versions without upgrading. Recheck native Claude auth once on a later run;
+if restored, a bounded exact-ID smoke can precede a representative 5.6 app trial.
+Keep the explicit 5.5 policy until sufficient evidence/user instruction supports a
+change. Test only changed routes/new credible challengers; no quota forecasts or
+silent fallback. Check dashboard health/canonical content every pass, including
+no-change passes; no source/date/snapshot/install churn without material changes.
 
 ## Things not to do / re-investigate
 
-Do not infer absence from truncated output, turn smoke results into competence or
-allowance measurements, silently substitute models/efforts, change accounts, buy
-credits, upgrade binaries, reinstall unchanged skills or bypass an audit. On install
-timeout inspect partial files/processes and preserve logs before any bounded retry.
+Do not treat fallback-enabled 5.6 scores as pure-model, alias migration as user
+choice, smoke success as competence, missing allowance as exhaustion, or release
+review as enforcement validation. Do not switch accounts, buy credits, upgrade
+binaries, reinstall unchanged skills, bypass an audit or change rotation state.
+On install failure inspect partial files/processes before any bounded retry.
