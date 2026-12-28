@@ -12,7 +12,8 @@ change between releases. The tested binary was 0.161.0 on 2026-10-08.
 ## Resolve the model and effort
 
 Use the user's requested model and effort separately. For example, **GPT-6.1 Sol
-High** becomes `-m gpt-6.1-sol -c 'model_reasoning_effort="high"'`.
+High** becomes `-m gpt-6.1-sol --effort high` on 0.180.0 and newer.
+Older versions used `-c 'model_reasoning_effort="high"'`; inspect installed help.
 Discover the current account's choices with the app-server `model/list` method;
 read [discovery.md](references/discovery.md) for the protocol. Select from each
 entry's `supportedReasoningEfforts`, not a universal enum or another provider's
@@ -28,13 +29,17 @@ When no preference was given, use the configured/default choice and report it.
 ## Run and supervise
 
 ```sh
-codex exec --json --no-subagents -C "$workdir" -m "$model" \
-  -c "model_reasoning_effort=\"$effort\"" \
+codex exec --json --no-subagents -C "$workdir" -m "$model" --effort "$effort" \
   --sandbox workspace-write -c 'approval_policy="never"' "$prompt" </dev/null
 ```
 
-On 2026-12-21, 0.179.0 help and bounded Sol 6.1/high and Astra 6.3/high
-read-only smokes confirmed this model/effort and legacy approval-key syntax.
+On 2026-12-28, 0.180.0 help and a bounded Sol 6.1/high read-only smoke
+confirmed `--effort high` with the legacy approval key. The dedicated effort flag
+also appears in resume help. The [0.180.0 notes, 23 December](https://github.com/openai/codex/releases/tag/rust-v0.180.0)
+add this flag and explicit approval-reviewer, web-search and memory controls.
+Eligible workspace-write sessions now default to automatic approval review;
+preserve the intended approval policy/reviewer explicitly rather than relying on
+that default. Permission enforcement and restricted resume were not tested.
 `--no-subagents` requests no subagent tools for the worker; the help warns that
 `features.multi_agent_v2` can take precedence. Tell the worker not to delegate
 and inspect actual activity. Omit the flag when subagents are authorized.
@@ -128,12 +133,14 @@ persistence and retention on interruption were checked with fake CLI events;
 saved-run commands were checked against local resume help and persisted history.
 Those checks did not execute a live mutating follow-up.
 Quota/context exhaustion was not induced.
-On 2026-12-21, 0.179.0 app-server model discovery (nine models, no next page)
-and quota lookup passed. Ephemeral, no-subagent Sol 6.1/high and Astra 6.3/high
-smokes returned `MODEL_USE_OK`, exit 0, `turn.completed`, usage and no terminal
-error from empty temporary workspaces. Output usage was seven tokens each;
-wall times were 7.42s and 8.19s. Effective model/effort were not echoed by these
-JSONL events. These are route checks, not app competence or allowance measures.
+On 2026-12-28, 0.180.0 app-server discovery returned nine models with no next
+page; Sol/high/xhigh remain supported and quota lookup passed. An ephemeral,
+no-subagent Sol/high smoke using `--effort high`, read-only sandboxing, the legacy
+never-approval key and a 50s deadline returned `MODEL_USE_OK`, exit 0,
+`turn.completed` and seven output tokens in 5.08s. No tool events or cwd changes
+occurred. Effective model/effort were not echoed. Astra/high last passed on
+21 December with 0.179.0; these are route checks, not app competence or allowance
+measures. The 0.180.0 Linux sandbox fixes were reviewed, not exercised on this Mac.
 The [0.178.0 notes, 15 December](https://github.com/openai/codex/releases/tag/rust-v0.178.0)
 add JSON tool/hook/subagent events and warning labels. Preserve progress and
 warnings without mistaking them for terminal failures or successful completion.

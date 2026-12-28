@@ -8,7 +8,7 @@ description: Invoke Claude Code CLI from another AI or script, discover model-sp
 Check `command -v claude`, `claude --version`, `claude --help`, and authentication
 with `claude auth status`. Avoid logging its account-identifying fields.
 The tested binary was 2.1.294 on 2026-10-08.
-Help and initialization discovery were rechecked on 2.1.353 on 2026-12-21;
+Help and initialization discovery were rechecked on 2.1.358 on 2026-12-28;
 the original live verification below retains its own scope.
 
 ## Model and effort discovery
@@ -20,6 +20,12 @@ Use the current `/model` picker, or the read-only initialization protocol in
 choice. This is CLI configuration/capability discovery, not proof that an
 unauthenticated account can run inference. Aliases such as `sonnet` can change
 their resolved model; capture the resolution, and pin a full ID when necessary.
+On 28 December, `sonnet` and `opus` resolve to 5.6, with low through max support.
+The [2.1.354 release, 21 December](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)
+moves most aliases/saved 5.5 picks to 5.6 and starts those models at medium effort;
+provider/admin exceptions apply. Keep an exact `claude-sonnet-5-5` assignment
+explicit, with `--effort high`; do not turn an alias migration into a policy change.
+Native 5.5 inference remains unverified while signed out.
 
 Honor the requested pair. Don't infer capability from a global `--effort` enum.
 Current models here exposed `low`, `medium`, `high`, `xhigh`, `max`; older models
@@ -125,13 +131,13 @@ retrying edits, inspect what already changed; respect reported backoff/resets.
 The [official changelog, 2.1.312](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21312)
 documents the refusal-fallback switch; reviewed 2026-11-23. A normal smoke request
 cannot establish refusal handling; no refusal or quota exhaustion was induced.
-On 2026-12-21, 2.1.353 initialization still resolved Sonnet 5.5 with `high`, but
-`claude auth status` returned exit 1 and `loggedIn: false`. No inference or login
-was attempted. Discovery is not authentication; report this native route blocked
-until the user restores login. Sonnet success through agy does not verify it.
-The [changelog through 2.1.353](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21353)
-was reviewed, including 2.1.352 headless resume/history and final-answer fixes.
-These behaviors were not exercised while authentication remains blocked.
+On 2026-12-28, 2.1.358 initialization resolved Sonnet/Opus aliases to 5.6 with
+`high` support, but `claude auth status` returned exit 1 and `loggedIn: false`.
+No inference or login was attempted. Discovery is not authentication; report
+this native route blocked until the user restores login. Sonnet 5.5 success
+through agy does not verify it. The [changelog through 2.1.358](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21358)
+was reviewed. Version 2.1.354 fixes schema runs reporting success after content
+filtering and background worktree/resume errors; those edges were not exercised.
 The new Sonnet 5.5/high no-tools smoke with fallback disabled reached startup on
 2.1.323, then timed out at 55 seconds with no terminal result or usage. The owned
 process group was stopped/reaped. Effective effort and current inference success
