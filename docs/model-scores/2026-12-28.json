@@ -1,0 +1,480 @@
+{
+  "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+  "methodology_url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+  "suite": "Artificial Analysis Coding Agent Index v2.1",
+  "checked_on": "2026-12-28",
+  "retrieved_at_utc": "2026-12-28T09:25:51.092024+00:00",
+  "source_html_sha256": "d9e482824f2b447e7b4a21157151ba9b44eea7df47eee76a28b23b43b1469d69",
+  "extraction": "Public server-rendered Next.js chart props across the same response, including highlighted row objects. All 107 distinct configuration objects recovered; raw fractions retained, no private API.",
+  "labels": {
+    "frontiercode-v2.0": "FrontierCode-AA 2.0",
+    "swe-atlas-qna": "SWE-Atlas-QnA-AA",
+    "terminal-bench-v4": "Terminal-Bench 4.1 (public v2.1 suite label; internal dataset key remains v4)"
+  },
+  "previous_snapshots": [
+    "2026-11-23.json",
+    "2026-12-14.json",
+    "2026-12-21.json"
+  ],
+  "primary_sources": [
+    {
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+      "published_on": "2026-12-21",
+      "scope": "Public 5.6 rollout and default/alias changes; not the date of the AA evaluations."
+    }
+  ],
+  "notes": [
+    "Four revised Hydrogen/Neon rows and four selected new Claude 5.6 configurations. Other eight displayed rows retain previous values and harness versions.",
+    "Neon/high repository reward and Neon/xhigh terminal reward changed; Hydrogen capabilities are unchanged. Means are current published values; the page does not explain each revision.",
+    "No evaluation/run dates supplied; retrieval and grading timestamps are not evaluation dates.",
+    "AA reports Claude Code 2.1.351 for Sonnet 5.6 and 2.1.348 for Opus 5.6, earlier than the public 2.1.354 rollout; do not relabel the reported harnesses or invent run dates. All four retained 5.6 configurations include default fallback and reported fallback attempts.",
+    "Native Claude is signed out. agy 1.6.1 offers Sonnet 5.5, not 5.6; no local 5.6 inference or app trial was run. No policy/model replacement.",
+    "No matching daily Sol 6.1/high/xhigh, Sonnet 5.5/high or agy-Sonnet row recovered. Missing effective effort/allowance remain unknown. API costs do not measure subscription charges or balances."
+  ],
+  "rows": [
+    {
+      "configuration": "Antigravity CLI - Gemini 4 Hydrogen (High)",
+      "agent": "Antigravity CLI",
+      "model": "Gemini 4 Hydrogen",
+      "effort": "high",
+      "index_score": 0.504098547300967,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.375687626262626,
+        "swe-atlas-qna": 0.545698924731183,
+        "terminal-bench-v4": 0.590909090909091
+      },
+      "mean": {
+        "reward": 0.504098547300967,
+        "costUsd": 2.247800444490646,
+        "agentWallTimeSec": 1139.86833078093,
+        "steps": 197.094792006082,
+        "inputTokens": 9240836.70965027,
+        "outputTokens": 92950.7804659498,
+        "cacheTokens": 8728260.11208863,
+        "cacheHitRate": 0.934898215572754,
+        "totalTokens": 9333787.49011622
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        }
+      }
+    },
+    {
+      "configuration": "Antigravity CLI - Gemini 4 Hydrogen (Xhigh)",
+      "agent": "Antigravity CLI",
+      "model": "Gemini 4 Hydrogen",
+      "effort": "xhigh",
+      "index_score": 0.523166593352884,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.366339141414142,
+        "swe-atlas-qna": 0.602150537634409,
+        "terminal-bench-v4": 0.601010101010101
+      },
+      "mean": {
+        "reward": 0.523166593352884,
+        "costUsd": 4.417812157884281,
+        "agentWallTimeSec": 1921.79494235364,
+        "steps": 402.935212338438,
+        "inputTokens": 18254018.9852829,
+        "outputTokens": 198018.324942978,
+        "cacheTokens": 17164617.3080808,
+        "cacheHitRate": 0.932829150515999,
+        "totalTokens": 18452037.3102259
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        }
+      }
+    },
+    {
+      "configuration": "Antigravity CLI - Gemini 4 Neon (High)",
+      "agent": "Antigravity CLI",
+      "model": "Gemini 4 Neon",
+      "effort": "high",
+      "index_score": 0.552474562832627,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.414184848484848,
+        "swe-atlas-qna": 0.596774193548387,
+        "terminal-bench-v4": 0.646464646464646
+      },
+      "mean": {
+        "reward": 0.552474562832627,
+        "costUsd": 4.096955485713061,
+        "agentWallTimeSec": 1397.52025681547,
+        "steps": 139.742234169653,
+        "inputTokens": 7793060.10883024,
+        "outputTokens": 79882.1198816118,
+        "cacheTokens": 7350834.3989899,
+        "cacheHitRate": 0.930181245969069,
+        "totalTokens": 7872942.22871185
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        }
+      }
+    },
+    {
+      "configuration": "Antigravity CLI - Gemini 4 Neon (Xhigh)",
+      "agent": "Antigravity CLI",
+      "model": "Gemini 4 Neon",
+      "effort": "xhigh",
+      "index_score": 0.588079094710547,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.430252272727273,
+        "swe-atlas-qna": 0.67741935483871,
+        "terminal-bench-v4": 0.656565656565657
+      },
+      "mean": {
+        "reward": 0.588079094710546,
+        "costUsd": 9.958996318481217,
+        "agentWallTimeSec": 1828.75852370479,
+        "steps": 177.215786901271,
+        "inputTokens": 13746022.5348648,
+        "outputTokens": 125514.822417726,
+        "cacheTokens": 13266185.4035245,
+        "cacheHitRate": 0.952671349767217,
+        "totalTokens": 13871537.3572825
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "1.5.8",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "1.5.8",
+            "dateReleased": null
+          }
+        }
+      }
+    },
+    {
+      "configuration": "Claude Code - Claude Sonnet 5.6 (High, Default Fallback)",
+      "agent": "Claude Code",
+      "model": "Claude Sonnet 5.6",
+      "effort": "high",
+      "index_score": 0.53605715216683,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.511234343434343,
+        "swe-atlas-qna": 0.516129032258065,
+        "terminal-bench-v4": 0.580808080808081
+      },
+      "mean": {
+        "reward": 0.53605715216683,
+        "costUsd": 0.9984793296201674,
+        "agentWallTimeSec": 1057.2394925057,
+        "steps": 24.030303030303,
+        "inputTokens": 2396803.24644292,
+        "outputTokens": 39941.0859943521,
+        "cacheTokens": 2218913.30110242,
+        "cacheHitRate": 0.906095281482192,
+        "totalTokens": 2436744.33243727
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "2.1.351",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "2.1.351",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "2.1.351",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "2.1.351",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "2.1.351",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "2.1.351",
+            "dateReleased": null
+          }
+        }
+      },
+      "fallback_attempts_reported": 39
+    },
+    {
+      "configuration": "Claude Code - Claude Sonnet 5.6 (Max, Default Fallback)",
+      "agent": "Claude Code",
+      "model": "Claude Sonnet 5.6",
+      "effort": "max",
+      "index_score": 0.572853668404475,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.498782575757576,
+        "swe-atlas-qna": 0.543010752688172,
+        "terminal-bench-v4": 0.676767676767677
+      },
+      "mean": {
+        "reward": 0.572853668404475,
+        "costUsd": 3.927239950190337,
+        "agentWallTimeSec": 2526.58042804388,
+        "steps": 64.8724611708483,
+        "inputTokens": 14709086.515939,
+        "outputTokens": 145549.116378842,
+        "cacheTokens": 14082200.1624579,
+        "cacheHitRate": 0.949598772881846,
+        "totalTokens": 14854635.6323178
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "2.1.351",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "2.1.351",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "2.1.351",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "2.1.351",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "2.1.351",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "2.1.351",
+            "dateReleased": null
+          }
+        }
+      },
+      "fallback_attempts_reported": 50
+    },
+    {
+      "configuration": "Claude Code - Claude Opus 5.6 (High, Default Fallback)",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "effort": "high",
+      "index_score": 0.58714458564136,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.537012121212121,
+        "swe-atlas-qna": 0.577956989247312,
+        "terminal-bench-v4": 0.646464646464646
+      },
+      "mean": {
+        "reward": 0.58714458564136,
+        "costUsd": 2.0646599688936,
+        "agentWallTimeSec": 1093.24674763767,
+        "steps": 21.1094276094276,
+        "inputTokens": 2525416.4954111,
+        "outputTokens": 37164.3492722928,
+        "cacheTokens": 2311020.98159009,
+        "cacheHitRate": 0.888614008325655,
+        "totalTokens": 2562580.84468339
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "2.1.348",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "2.1.348",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "2.1.348",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "2.1.348",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "2.1.348",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "2.1.348",
+            "dateReleased": null
+          }
+        }
+      },
+      "fallback_attempts_reported": 49
+    },
+    {
+      "configuration": "Claude Code - Claude Opus 5.6 (Xhigh, Default Fallback)",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "effort": "xhigh",
+      "index_score": 0.597458824807212,
+      "benchmarks": {
+        "frontiercode-v2.0": 0.545064646464647,
+        "swe-atlas-qna": 0.580645161290323,
+        "terminal-bench-v4": 0.666666666666667
+      },
+      "mean": {
+        "reward": 0.597458824807212,
+        "costUsd": 3.1102066880239922,
+        "agentWallTimeSec": 1457.10581839904,
+        "steps": 28.4269034430325,
+        "inputTokens": 4448897.7128815,
+        "outputTokens": 59816.6818996416,
+        "cacheTokens": 4130839.6681601,
+        "cacheHitRate": 0.907799288447392,
+        "totalTokens": 4508714.39478114
+      },
+      "cli_versions": {
+        "frontiercode-v2.0": {
+          "min": {
+            "version": "2.1.348",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "2.1.348",
+            "dateReleased": null
+          }
+        },
+        "swe-atlas-qna": {
+          "min": {
+            "version": "2.1.348",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "2.1.348",
+            "dateReleased": null
+          }
+        },
+        "terminal-bench-v4": {
+          "min": {
+            "version": "2.1.348",
+            "dateReleased": null
+          },
+          "max": {
+            "version": "2.1.348",
+            "dateReleased": null
+          }
+        }
+      },
+      "fallback_attempts_reported": 49
+    }
+  ]
+}
