@@ -1,52 +1,56 @@
 # Current
 
-Weekly model/CLI maintenance completed on 2026-12-28 directly, without delegation
-or rotation-state changes. Keep Sol 6.1/high (xhigh for justified escalation),
-Sonnet 5.5/high, Hydrogen/high and the Sol 6.1/xhigh weekly assessor.
+Weekly model/CLI maintenance completed directly on 2027-01-01. Keep Sol 6.1/high
+(xhigh for justified escalation), Sonnet 5.5/high, Hydrogen/high and the direct
+Sol 6.1/xhigh weekly assessor. Rotation and local state are unchanged. The owner
+now runs this combined task through Scheduled Jobs; this pass changed no scheduler
+jobs or Codex automations and sent no email.
 
-Published: `dee9fc3` preserves exact selections across changed CLI defaults;
-`99d7730` refreshes public evidence without changing the rotation. The eight-row
-`docs/model-scores/2026-12-28.json` delta updates Hydrogen/Neon and adds selected
-Sonnet/Opus 5.6 configurations. AA v2.1 still uses FrontierCode-AA 2.0,
-SWE-Atlas-QnA-AA and Terminal-Bench 4.1. Recovered 107 unique configurations from
-109 chart objects with no conflicting score/mean/version duplicates. Neon/high
-repository score is 59.7%, Neon/xhigh terminal score 65.7% and API cost $9.96/task.
-Hydrogen capabilities are unchanged; its output/time/API-cost means changed.
+Published normally to origin/main:
 
-The four 5.6 configurations include default fallback, with reported fallback
-attempts. AA reports Claude 2.1.351/2.1.348, predating public rollout in 2.1.354;
-no run dates supplied. Matched daily Sol/high/xhigh, Sonnet 5.5/high and agy-Sonnet
-scores remain unknown. No representative app trial or replacement ran.
+- `86c950f`: restored native Claude availability, positional-prompt/tool-list
+  guidance and installed agy 1.6.4 headless/error/permission compatibility.
+- `87fd609`: current local evidence and selection reasons, without changing
+  model choices or public numeric tables.
 
-Installed versions found: Codex 0.180.0, Claude 2.1.358, agy 1.6.1. No deliberate
-binary upgrade, account change, credits or paid fallback. Codex discovery/quota
-reads pass; nine models, no next page. Sol/high/xhigh supported. Claude aliases
-now resolve to 5.6, but native authentication remains blocked (exit 1/loggedIn
-false). The exact 5.5 choice stays; agy still offers 5.5, not 5.6. No login or
-native inference attempted. agy model/usage JSON reads pass. Primary agy changelog
-reaches 1.6.4, while public docs still stop at CLI 1.5.30; apply only installed
-1.6.1 behavior and leave unavailable release dates unknown.
+AA v2.1 still uses FrontierCode-AA 2.0, SWE-Atlas-QnA-AA and Terminal-Bench 4.1.
+Recovered 107 configurations from 109 chart objects, without conflicting
+duplicates. All 16 retained capability/efficiency/harness rows are unchanged at
+meaningful precision; only sub-1e-12 relative floating-point noise changed. No new snapshot
+was warranted. Compare the November 23, December 14, December 21 and December 28
+snapshots. Missing matched daily settings, fallback-enabled Claude results and
+older harnesses remain explicit limits; no evaluation dates were invented.
 
-Changed-route Sol/high, agy Hydrogen/high and Sonnet 5.5/high smokes pass.
-Exact-ID Hydrogen resume and unknown-ID rejection pass. Empty temporary cwds,
-bounded deadlines and successful terminal results; effective model/effort were
-not echoed. No competence, enforcement or future allowance claim follows.
+Local versions: Codex 0.180.0, Claude 2.1.358, agy 1.6.4. No deliberate binary or
+dependency upgrade, account/login change, paid fallback or quota exhaustion.
+Codex model/quota discovery passes: nine models, no next page, Sol/high/xhigh
+supported. Claude authentication is restored (exit 0/loggedIn true); exact-ID
+Sonnet 5.5/high and 5.6/high no-tools smokes pass. agy Hydrogen/high and Sonnet
+5.5/high smokes and fresh-process exact-ID Hydrogen resume pass. Effective effort
+remains unverified; agy also does not echo effective model. Cursor/OpenCode had
+no relevant trigger and were not checked or changed.
 
-Only four changed installed skills were audited/reinstalled into all eight
-configured paths, pinned `99d7730d313dc35f3fd22f388d1989c274ab0942`. All 88 files,
-normalized source bodies/support bytes, flat names, tree/commit pins and 32 gh
-listing entries pass. Claude's first install hit a connection reset at the fourth
-destination after passing audit; partial pins were inspected, no install process
-remained, and one full audited retry passed. No partial-install blocker remains.
+One isolated Sonnet 5.6/high API-repair trial completed; nine tests independently
+pass. It is inconclusive for replacement: the fixture conflicts on revision zero,
+and modelUsage includes Opus 5.6 despite Sonnet-only assistant events and disabled
+refusal fallback. No direct Opus or matched 5.5 app comparison ran. Preserve the
+user's choice and inspect all usage rather than calling the whole run pure Sonnet.
 
-Dashboard /healthz and home pass; exact served HTML equals canonical rendering.
-Assessed 2026-12-28, four recommendations, 16 published rows/96 numeric cells,
-harness versions, nine reasons and unchanged repeating rotation all match.
-One 127.0.0.1 listener PID 1222; no repair/restart. All 42 dashboard tests pass
-with warnings as errors. GitHub format dry-run, relative links and diff checks
-pass. skill-creator validator still lacks PyYAML; no dependency installed.
-Existing license/tag advisories and grouped CLI preview warnings remain;
-actual copies/listings pass. No installer/runtime or dashboard code changed.
+Only cli-claude, cli-antigravity and model-use were explicitly audited/reinstalled,
+all eight configured paths. All three pin `87fd6094963105b8cd9c1648e245214ce8d71ee3`.
+All 24 copies/72 files, normalized bodies/frontmatter, supporting bytes, source
+paths, tree/commit pins, central lock and 24 gh listing entries pass. cli-codex
+was unchanged and was not reinstalled. Grouped CLI preview warnings persist;
+actual flat files and listings pass. No partial installation remains.
 
-Pass complete; see HANDOFF.md for evidence and next-run limits. Native Claude
-login is the only route blocker. No unrelated skills or local rotation state changed.
+All three skill-creator validations pass using the existing scheduler virtualenv's
+PyYAML; default Python lacks it, and nothing was installed. GitHub format dry-run,
+seven relative references, diff checks and all 42 dashboard tests pass. Existing
+license/tag advisories remain. Dashboard /healthz and home pass; HTML equals the
+canonical render, assessed 2027-01-01, with four unchanged choices, 16 score rows,
+nine selection reasons and unchanged repeating rotation. One 127.0.0.1 listener
+PID 1222; no repair, restart, log inspection or dashboard-code change.
+
+No required user action or maintenance blocker remains. Keep future app trials
+bounded; align fixture contracts/tests first and do not infer auxiliary-model
+purpose, effective effort or subscription allowance from incomplete metadata.

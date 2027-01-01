@@ -64,3 +64,15 @@ What happened: Output truncation hid Neon/high; a final structured model/effort
 filter found it. The reference and snapshot were corrected in `89ef1b3`.
 Conclusion: Check coverage against the saved structured rows, tolerating null
 model/effort metadata. Truncated display output cannot establish absence.
+
+
+What was tried: Evaluating one Sonnet 5.6/high API repair as possible upgrade evidence.
+Why: Native authentication had returned and the public implementation scores were
+credible challengers to the selected Sonnet 5.5.
+What happened: Nine tests passed, but the fixture contradicted its positive-revision
+contract for revision zero. The model disclosed following the test. Assistant
+events named Sonnet while modelUsage also included Opus, despite disabled refusal
+fallback; the extra model's purpose is unknown.
+Conclusion: Align contracts/tests before future comparisons and preserve complete
+modelUsage. Do not call this a clean correctness comparison or pure Sonnet run,
+or infer the extra model was a refusal fallback. Keep the user's choice.

@@ -14,7 +14,8 @@
 - `skills/model-use/`: round-robin worker policy with local project state;
   `references/models.md` contains dated choices/evidence and
   `references/maintenance.md` is the weekly model/CLI refresh procedure. The
-  schedule is local Codex automation state, not a repository runtime.
+  owner-managed maintenance schedule is now in Scheduled Jobs, outside this
+  repository; this task must not create or edit scheduling state.
 - `dashboard/server.py` and `dashboard/index.html`: read-only loopback dashboard,
   rendered from model-use markdown per request. `dashboard/install_service.py`
   installs its macOS user service; operation commands are in the README.
