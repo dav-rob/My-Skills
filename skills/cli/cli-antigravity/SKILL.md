@@ -12,9 +12,10 @@ listing, exit statuses and `--json-schema` behaviour were re-checked on 1.4.0 on
 The CLI updates itself between runs, so record `agy --version` with every run and re-verify
 after a change. Inference uses cached authentication; report an auth error to the caller
 instead of opening an unattended login flow.
-On 2026-12-28, 1.6.1 help, model listing and `agy usage` JSON were rechecked. Bounded
-Hydrogen/high and Sonnet/high JSON smokes, exact-ID Hydrogen resume and unknown-ID
-rejection passed. Helium/high and Neon/high last passed on 1.5.30 on 21 December;
+On 2027-01-01, 1.6.4 help, model listing and `agy usage` JSON were rechecked. Bounded
+Hydrogen/high and Sonnet/high JSON smokes and exact-ID Hydrogen resume passed.
+Unknown-ID rejection last passed on 1.6.1 on 28 December.
+Helium/high and Neon/high last passed on 1.5.30 on 21 December;
 Neon/xhigh last passed on 1.5.18 on 30 November.
 The envelopes did not echo effective model or effort. Newer behaviors below are
 release-reported unless explicitly included in these live checks.
@@ -47,7 +48,7 @@ route rather than assuming either catalog applies. Parser acceptance is not mode
 availability from a Codex/Cursor catalog or invent model variants. Reject or
 report unsupported pairs rather than silently falling back. Report the selected
 slug and effort separately to the caller.
-The 28 December 1.6.1 catalog still offers Hydrogen, Neon and Helium through
+The 1 January 1.6.4 catalog still offers Hydrogen, Neon and Helium through
 xhigh and Sonnet 5.5 through high; Sonnet 5.6 is absent from this route.
 
 ## Headless invocation
@@ -76,7 +77,11 @@ allow rules to fix a headless denial. Successful inference alone doesn't establi
 authenticated browser, Keychain or locked-screen GUI access.
 Explicit deny rules and enterprise requirements for human review can still block
 actions under the bypass flag (1.5.2); it is not authority to override them.
-For bounded standalone work on 1.6.0+, pass `--no-server` as in the 1.6.1 checks.
+From 1.6.2, a saved `allow` no longer overrides a matching `ask` rule without
+conversation approval. The 1.6.3 notes fix a startup race between the bypass flag,
+admin controls and sandbox settings; remote permission presets take precedence.
+These permission edges were release-reviewed, not exercised by no-tools smokes.
+For bounded standalone work on 1.6.0+, pass `--no-server` as in the 1.6.4 checks.
 The new shared server can intentionally outlive a caller; do not stop an existing
 shared service as worker cleanup. Its default is off, but saved settings may differ.
 
@@ -121,6 +126,12 @@ rediscover the ID, pass it explicitly and inspect effective-model metadata when
 available. Missing metadata leaves the effective model unverified. This provider
 fallback is distinct from the manager's round robin and CLI-route failover;
 the removed-model edge was not induced on installed 1.5.30.
+From 1.6.4, new headless runs are hidden from Remote Control lists, notifications
+and search until continued interactively or through ACP. `Show Headless Sessions`
+controls their visibility in local `/resume` and Agent View, but exact-ID resume
+and `--continue` remain unfiltered. A missing list entry does not establish that
+history is absent; keep the captured ID. The exact-ID path was rechecked on 1.6.4;
+the visibility settings were not changed or tested.
 Read [follow-up.md](references/follow-up.md) for web access or schema-based resume, and
 [structured-output.md](references/structured-output.md) before passing `--json-schema` or
 relying on `structured_output`: a schema Gemini rejects fails every run.
@@ -193,6 +204,10 @@ to test recovery.
 The 1.5.32 notes classify `third-party quota reached` as hard exhaustion even
 without structured metadata; preserve an explicit diagnosis rather than retrying
 it as a transient rate limit.
+From 1.6.3, unavailable-model errors stop without retrying. Print mode marks TLS
+certificate and unavailable-model errors non-retryable, and timeouts retryable.
+That field does not authorize another attempt outside the caller's deadline or
+retry budget. None of these failures was induced locally.
 
 ## Sources and verified scope
 
@@ -207,10 +222,16 @@ and [1.5.8, 13 November 2026](https://antigravity.google/docs/changelog/#rel-cli
 Reviewed 2026-11-30: [1.5.13, 19 November](https://antigravity.google/docs/changelog/#rel-cli-1.5.13),
 [1.5.14, 20 November](https://antigravity.google/docs/changelog/#rel-cli-1.5.14),
 and [1.5.16, 24 November 2026](https://antigravity.google/docs/changelog/#rel-cli-1.5.16).
-Reviewed 2026-12-28 against primary `agy changelog`, which reaches 1.6.4;
-the installed binary is 1.6.1 and the [public changelog](https://antigravity.google/docs/changelog/#rel-cli-1.5.30)
+Reviewed 2027-01-01 against primary `agy changelog`, which reaches 1.6.7;
+the installed binary is 1.6.4 and the [public changelog](https://antigravity.google/docs/changelog/#rel-cli-1.5.30)
 still stops at CLI 1.5.30 (12 December). Later CLI release dates were not supplied.
-Only notes through installed 1.6.1 inform current behavior. Version 1.6.1 reports
+Only notes through installed 1.6.4 inform current behavior. Version 1.6.2 reports
+print-mode error/near-immediate-completion hang fixes, slash commands honoring
+`--print-timeout`, and preserving an explicit `--model` after other setting changes.
+Version 1.6.4 also reports rejecting incompatible shared servers and falling back
+to standalone mode if the server is signed out or cannot be verified. These edges
+were reviewed, not induced; the checks use `--no-server` and explicit model/effort.
+Version 1.6.1 reports
 fixes for print cancellation leaving tasks/pipes open, headless commands probing
 `/dev/tty`/tmux, and queued follow-ups ignoring model/config changes. Those failure
 edges were not induced; keep external deadlines and process cleanup.
@@ -219,11 +240,11 @@ intentional denial must exit 0 with `{"decision":"deny"}`. Organization-required
 hooks remain fail-closed. The 1.5.27 notes fix hook denials on tools lacking static
 permission resources; 1.5.30 makes exit-0 JSON with no `decision` use normal
 permission checks. A broken local hook is not an enforced restriction.
-On 1.6.1, Hydrogen/high and Sonnet 5.5/high returned `MODEL_USE_OK`, exit 0,
+On 1.6.4, Hydrogen/high and Sonnet 5.5/high returned `MODEL_USE_OK`, exit 0,
 `SUCCESS`, usage and no early-stop reason or denied actions. Output tokens/wall
-seconds: 199/6.68 and 12/4.85. Exact-ID Hydrogen resume recalled the previous
-response (264 reported output tokens/4.86s; counters may be cumulative).
-An unknown UUID returned exit 1, `ERROR`, reason `error`, not-found and zero usage
+seconds: 177/9.33 and 12/5.88. Exact-ID Hydrogen resume recalled the previous
+response (246 reported output tokens/6.53s; counters may be cumulative).
+On 1.6.1, an unknown UUID returned exit 1, `ERROR`, reason `error`, not-found and zero usage
 in 0.41s, while still echoing the ID. Checks used empty temporary workspaces,
 `--no-server`, plan mode, terminal sandboxing, 35s print timeouts and 50s caller
 deadlines. Workspaces remained empty.

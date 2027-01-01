@@ -8,7 +8,7 @@ description: Invoke Claude Code CLI from another AI or script, discover model-sp
 Check `command -v claude`, `claude --version`, `claude --help`, and authentication
 with `claude auth status`. Avoid logging its account-identifying fields.
 The tested binary was 2.1.294 on 2026-10-08.
-Help and initialization discovery were rechecked on 2.1.358 on 2026-12-28;
+Help and initialization discovery were rechecked on 2.1.358 on 2027-01-01;
 the original live verification below retains its own scope.
 
 ## Model and effort discovery
@@ -20,12 +20,13 @@ Use the current `/model` picker, or the read-only initialization protocol in
 choice. This is CLI configuration/capability discovery, not proof that an
 unauthenticated account can run inference. Aliases such as `sonnet` can change
 their resolved model; capture the resolution, and pin a full ID when necessary.
-On 28 December, `sonnet` and `opus` resolve to 5.6, with low through max support.
+On 1 January, `sonnet` and `opus` resolve to 5.6, with low through max support;
+the exact `claude-sonnet-5-5` ID is also listed with those efforts.
 The [2.1.354 release, 21 December](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)
 moves most aliases/saved 5.5 picks to 5.6 and starts those models at medium effort;
 provider/admin exceptions apply. Keep an exact `claude-sonnet-5-5` assignment
 explicit, with `--effort high`; do not turn an alias migration into a policy change.
-Native 5.5 inference remains unverified while signed out.
+Native 5.5/high inference passed the 1 January no-tools check below.
 
 Honor the requested pair. Don't infer capability from a global `--effort` enum.
 Current models here exposed `low`, `medium`, `high`, `xhigh`, `max`; older models
@@ -67,6 +68,10 @@ Pass arguments as an array, close stdin if unused, drain both output streams,
 and enforce an external deadline. Terminate/reap owned children on timeout and
 preserve partial output. Resume the returned `session_id` with `--resume` for
 follow-ups. `--no-session-persistence` sessions cannot be resumed.
+Tool-list options such as `--allowedTools` take multiple values. Put a positional
+prompt before them, or separate it with `--`; on 2.1.358, a trailing prompt without
+that separator was rejected before tools were granted. Use a single comma-separated
+tool-list value. The separated form was checked in the bounded app trial below.
 Version 2.1.340 warns when a headless run cannot save its transcript; a returned
 ID alone therefore does not prove persistence. Inspect that diagnostic before
 advertising a resumable session. The [2.1.341 changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21341)
@@ -131,17 +136,27 @@ retrying edits, inspect what already changed; respect reported backoff/resets.
 The [official changelog, 2.1.312](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21312)
 documents the refusal-fallback switch; reviewed 2026-11-23. A normal smoke request
 cannot establish refusal handling; no refusal or quota exhaustion was induced.
-On 2026-12-28, 2.1.358 initialization resolved Sonnet/Opus aliases to 5.6 with
-`high` support, but `claude auth status` returned exit 1 and `loggedIn: false`.
-No inference or login was attempted. Discovery is not authentication; report
-this native route blocked until the user restores login. Sonnet 5.5 success
-through agy does not verify it. The [changelog through 2.1.358](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21358)
+On 2027-01-01, 2.1.358 authentication returned exit 0 and `loggedIn: true`;
+maintenance did not log in or change accounts. Sonnet 5.5/high and 5.6/high no-tools
+smokes returned `MODEL_USE_OK`, exit 0, `is_error: false`, terminal reason
+`completed` and 12 output tokens each in 3.27s/2.35s. Startup, assistant metadata
+and `modelUsage` matched each exact model; refusal fallback was disabled. Effective
+effort was not echoed. Empty temporary cwds, safe mode, no persistence and 50s
+caller deadlines were used. These checks establish route success, not app quality
+or remaining allowance. The [changelog through 2.1.358](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21358)
 was reviewed. Version 2.1.354 fixes schema runs reporting success after content
 filtering and background worktree/resume errors; those edges were not exercised.
-The new Sonnet 5.5/high no-tools smoke with fallback disabled reached startup on
+A bounded Sonnet 5.6/high API-repair trial completed with nine independently
+rerun tests passing, but a fixture/spec conflict and extra Opus 5.6 `modelUsage`
+prevent a pure-model correctness comparison. All assistant events named Sonnet;
+the reason for the extra model is unverified. Refusal fallback was disabled.
+One Bash write was denied and recovered through file tools without widening
+permissions. Preserve all model usage and denials even when the task completes.
+The historical Sonnet 5.5/high no-tools smoke with fallback disabled reached startup on
 2.1.323, then timed out at 55 seconds with no terminal result or usage. The owned
-process group was stopped/reaped. Effective effort and current inference success
-remain unverified; startup and authentication success do not establish completion.
+process group was stopped/reaped. Effective effort was unverified; startup and
+authentication success alone did not establish completion. The 1 January check
+above supersedes that availability block.
 Verified help, initialization model/effort discovery, structured auth failure,
 and authenticated Sonnet 5.5/high JSON and Haiku 5.5/low streaming requests. Both
 returned the expected answer, exit 0, successful terminal result, usage and
