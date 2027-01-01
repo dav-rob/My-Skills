@@ -168,8 +168,10 @@ python3 dashboard/install_service.py           # persistent macOS user service
 The user service starts at login and restarts if its process exits. It is named
 `com.dav-rob.model-use-dashboard`; its configuration is under
 `~/Library/LaunchAgents/` and logs are under `~/Library/Logs/model-use-dashboard/`.
-The weekly Codex job remains separate from this small web server. The site is
-available while this Mac is awake and the user service is running.
+The combined weekly model and CLI-skill maintenance job is managed in Scheduled
+Jobs, using Sol 6.1/xhigh on Mondays at 09:00 Europe/London. Use the Jobs dashboard
+to adjust its schedule, instructions or model. The results page remains a separate
+read-only service, available while this Mac is awake and its user service is running.
 
 ```sh
 launchctl print "gui/$(id -u)/com.dav-rob.model-use-dashboard"  # status
