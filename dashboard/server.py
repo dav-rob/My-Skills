@@ -408,17 +408,6 @@ def render_rules(rules: list[tuple[str, str]]) -> str:
     ) + "</ul>"
 
 
-def render_assessor(models: dict) -> str:
-    for row in models["rows"]:
-        if "assessor" in row[0].lower():
-            items = "".join(
-                f"<div><dt>{inline(label)}</dt><dd>{inline(value)}</dd></div>"
-                for label, value in zip(models["header"], row)
-            )
-            return f'<dl class="facts">{items}</dl>'
-    return ""
-
-
 def age_note(assessed: datetime.date, today: datetime.date) -> str:
     days = (today - assessed).days
     if days < 0:
@@ -451,7 +440,6 @@ def render_page(repo_root: Path, today: datetime.date | None = None) -> str:
         "ESCALATION": render_blocks(data["models_after"]),
         "PUBLISHED_SCORES": render_subsection(data["published_scores"]),
         "SELECTION_REASONS": render_subsection(data["selection_reasons"]),
-        "ASSESSOR": render_assessor(data["models"]),
         "EVIDENCE": evidence,
         "SOURCES": sources,
     }

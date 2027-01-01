@@ -141,11 +141,11 @@ of commits; installing the skill does not start workers or change a project's
 instructions. Use it explicitly, or allow a compatible agent to discover it.
 
 The [weekly maintenance procedure](skills/model-use/references/maintenance.md)
-refreshes model evidence and relevant CLI guides. It starts from Artificial
-Analysis's current coding evaluations, excludes DeepSWE, and preserves existing
-choices when evidence is inconclusive. It validates and publishes demonstrated
-changes before auditing/reinstalling only changed skills. The schedule is local
-Codex automation configuration, separate from this portable skill.
+selects the best supported workhorse for each family and refreshes the relevant
+CLI guides. It uses current Artificial Analysis coding evaluations, excludes
+DeepSWE, and runs matched local trials when an unresolved comparison could change
+a recommendation. It publishes demonstrated changes before auditing and
+reinstalling the changed skills.
 
 ### Local dashboard
 
@@ -169,8 +169,8 @@ The user service starts at login and restarts if its process exits. It is named
 `com.dav-rob.model-use-dashboard`; its configuration is under
 `~/Library/LaunchAgents/` and logs are under `~/Library/Logs/model-use-dashboard/`.
 The combined weekly model and CLI-skill maintenance job is managed in Scheduled
-Jobs, using Sol 6.1/xhigh on Mondays at 09:00 Europe/London. Use the Jobs dashboard
-to adjust its schedule, instructions or model. The results page remains a separate
+Jobs on Mondays at 09:00 Europe/London. Use the Jobs dashboard to adjust its
+schedule, instructions, assessor model or effort. The results page is a separate
 read-only service, available while this Mac is awake and its user service is running.
 
 ```sh

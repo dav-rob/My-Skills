@@ -1,10 +1,9 @@
 # Weekly model and CLI maintenance
 
-Run once a week in the My-Skills repository with a strong Codex model at `xhigh`.
-The starting assessor is `gpt-6.1-sol`; do not silently substitute an unavailable
-model. This is a bounded maintenance pass, not a new model manager or benchmark
-project. The maintainer works directly and does not recursively dispatch this job
-through the normal worker rotation.
+Run once a week in the My-Skills repository. Scheduled Jobs controls the assessor
+model and effort in the job settings. Keep those settings out of the job prompt
+and the workhorse table. The assessor owns the decision and runs candidate
+evaluations directly in isolation from the normal worker rotation.
 
 ## Scope
 
@@ -39,27 +38,42 @@ consistent with the policy when a user-authorized policy change occurs.
    skills. Inspect current help/release notes for changes that affect these
    workflows. No binary installation, auto-upgrade command, account switching,
    paid API setup or deliberate exhaustion is part of this job.
-4. Test only a changed route or credible challenger. Start with one small,
-   non-mutating prompt in a temporary directory, with an external deadline and
-   process cleanup. If a recommendation would change on competence grounds,
-   use a bounded representative app implementation/debugging task in isolation
-   with observable acceptance checks. Do not mistake a smoke test for an app
-   evaluation. Preserve requested versus observed model/effort and quota/error
-   feedback. Skip blocked authentication and record what remains unverified.
-5. Update only demonstrated facts or well-supported recommendations. Keep the
-   report in the model reference short: assessment date, what changed, evidence,
-   local checks and uncertainty. Maintain its Published scores and Selection
-   reasons sections: exact model/effort/agent, current benchmark names/versions,
-   linked primary sources, capability scores, and reported token/time/API-cost
-   evidence. Label unmatched daily settings unknown and separate fallback-enabled
-   or different-effort runs; do not mix an API price with subscription allowance.
-   Explain how user experience, budget and access affect each choice, including
-   disagreements with metrics. Preserve a compact dated public-data snapshot
-   under `docs/model-scores/` when figures materially change; record source URL,
-   retrieval date, raw scores and CLI versions where available. If nothing
-   material changed, leave files alone;
-   a brief run result can record that sources were checked. Do not churn dates
-   and commits solely to look current or expand benchmark coverage indefinitely.
+4. For each worker family, compare the incumbent with the strongest credible
+   alternative available through the existing subscriptions. Choose on app
+   implementation and bug-fix correctness first, then repository understanding
+   and relevant terminal work. Use runtime, output tokens and demonstrated route
+   reliability to distinguish otherwise comparable choices. Treat historical
+   picks as the baseline for comparison. Honor an explicit current override.
+   Reuse prior comparable results when the relevant configurations are unchanged.
+   When a credible challenger could change the choice and existing evidence
+   cannot decide it, run a matched trial in this pass. On the first pass under
+   this procedure, do that for each family with an unresolved challenger.
+   Run the incumbent and challenger at their intended daily settings on identical
+   copies of one representative, bounded app change or bug fix. Define acceptance
+   checks first, verify they agree with the task, and run them independently on
+   both results. Record outcome, correction effort, wall time and reported usage.
+   Record exact model, requested effort, CLI version, terminal status and any
+   reported model substitution or permitted fallback. A route smoke verifies
+   invocation only. Use isolated workspaces, external deadlines and process
+   cleanup. Skip blocked authentication and report the specific gap.
+5. Make and record a decision for each family. Publish a better supported model,
+   effort or route as the default in the same pass when the evidence warrants
+   it. Update affected skill wording if the displayed worker name changes while
+   preserving the family order. When evidence favors the current selection, say
+   which results support it. If evidence is still inconclusive, mark the choice
+   provisional, name the unresolved comparison and record the concrete test or
+   access needed in the run report and maintenance memory. Pick up that comparison
+   on the next pass. An unchanged leaderboard or an old preference alone cannot
+   settle a choice.
+
+   Keep Published scores and Selection reasons current: exact model, effort and
+   agent, benchmark names/versions, dated primary-source links, capability scores
+   and reported tokens, runtime and API cost. Label gaps and differences in
+   effort, harness and fallback. Keep API price distinct from subscription
+   allowance. Preserve a compact dated snapshot under `docs/model-scores/` when
+   public figures materially change. If the existing decisions and evidence
+   genuinely stand, report the reason for each in the run output. Leave source
+   files and installed skills alone when there are no material changes.
 6. Validate changed skills with skill-creator when available, check relative
    references, and run `gh skill publish . --dry-run` plus diff checks. Run the
    existing offline suite when installer/runtime behavior changes; instruction

@@ -49,7 +49,6 @@ Assessed: 2026-11-18. These are test examples, not live recommendations. Recheck
 | Sol worker | `codex`: `gpt-6.1-sol` | `high` | Other worker |
 | Sonnet worker | `claude`: `claude-sonnet-5-5` | `high` | `agy`: `claude-sonnet-5-5-high` |
 | Hydrogen worker | `agy`: `gemini-4-hydrogen-high` | `high` | Other worker |
-| Weekly assessor | `codex`: `gpt-6.1-sol` | `xhigh` | Preserve table |
 
 ## Published scores
 Example fixture benchmarks only, unrelated to live choices.
@@ -133,12 +132,11 @@ class HealthyRenderingTests(DashboardCase):
         self.assertTrue(resp.getheader("Content-Type").startswith("text/html"))
         self.assertIn("2026-11-18", body)
         self.assertIn("Last assessed", body)
-        self.assertIn("not a benchmark win", body)
+        self.assertIn("job settings control the assessor model and effort", body)
         for needle in (
             "gpt-6.1-sol",
             "claude-sonnet-5-5-high",
             "gemini-4-hydrogen-high",
-            "Weekly assessor",
             "Codex / OpenAI",
             "Sonnet → Hydrogen",
             "Sol → Sonnet",

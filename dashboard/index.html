@@ -95,11 +95,6 @@ tbody tr:hover { background: #fafbfd; }
 .rules strong { display: block; color: var(--navy); margin-bottom: .15rem; }
 .rules span { color: var(--ink); font-size: .93rem; display: block; }
 
-.facts { display: grid; gap: .6rem 1.25rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin: .5rem 0 0; }
-.facts div { min-width: 0; }
-.facts dt { font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-.facts dd { margin: .1rem 0 0; overflow-wrap: anywhere; }
-
 details.fold { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin: 0 0 .75rem; }
 details.fold > summary {
   cursor: pointer; padding: .85rem 1.25rem; font-weight: 650; color: var(--navy); list-style: none;
@@ -157,7 +152,7 @@ details.fold[open] > summary::before { transform: rotate(45deg); }
 
   <section class="card" aria-labelledby="h-recs">
     <h2 id="h-recs">Current recommendations</h2>
-    <p class="notice"><strong>This is an assessment, not a benchmark win.</strong> It records the starting choices as of <time datetime="%%ASSESSED_ISO%%">%%ASSESSED_HUMAN%%</time>.</p>
+    <p class="notice">Workhorse settings from the <time datetime="%%ASSESSED_ISO%%">%%ASSESSED_HUMAN%%</time> assessment.</p>
     %%MODELS_INTRO%%
     %%MODELS_TABLE%%
     %%ESCALATION%%
@@ -172,8 +167,7 @@ details.fold[open] > summary::before { transform: rotate(45deg); }
 
   <section class="card" aria-labelledby="h-weekly">
     <h2 id="h-weekly">Weekly review</h2>
-    <p>The recommendations are reviewed every <strong>Monday at 09:00 London time</strong>. The assessor for that review is listed below.</p>
-    %%ASSESSOR%%
+    <p>Scheduled Jobs runs the review every <strong>Monday at 09:00 London time</strong>. Its job settings control the assessor model and effort.</p>
   </section>
 
   <h2 class="sr-only">Evidence and sources</h2>

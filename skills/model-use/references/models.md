@@ -1,23 +1,21 @@
 # Current workhorses
 
-Assessed: 2027-01-01. Current choices combine the user's experience, existing
-subscriptions and previously verified CLI access. Published scores and the reasons for
-keeping these settings are below; the choices are not a ranking by benchmark
-score. Recheck discovery when an ID stops working or a recommendation is stale.
+Assessed: 2027-01-01. The three entries below are the baseline from that review.
+The next scheduled review will reassess each worker against a credible available
+challenger under the [weekly maintenance procedure](maintenance.md).
 
 | Family / role | Preferred route and exact model | Effort | Route fallback |
 | --- | --- | --- | --- |
 | Sol worker | `codex`: `gpt-6.1-sol` | `high`; `xhigh` for a justified escalation | Other eligible worker, then manager |
 | Sonnet worker | `claude`: `claude-sonnet-5-5` | `high` | `agy`: `claude-sonnet-5-5-high`, effort `high`; then other eligible worker, then manager |
 | Hydrogen worker | `agy`: `gemini-4-hydrogen-high` | `high` | Other eligible worker, then manager |
-| Weekly assessor | `codex`: `gpt-6.1-sol` | `xhigh` | Preserve the previous table and report a blocked maintenance run |
 
 Locally offered candidates include `gpt-6.3-astra` and `gpt-6.2-astra` via Codex,
 and `gemini-helium-high`/`gemini-helium-xhigh` via agy. Claude resolves `sonnet`
 and `opus` to `claude-sonnet-5-6` and `claude-opus-5-6`. Native authentication and
-exact-ID Sonnet 5.5/high and 5.6/high smokes now pass. Keep the explicit 5.5
-assignment above; agy still offers Sonnet 5.5, not 5.6. The small 5.6 repair trial
-below has mixed-model telemetry and does not establish a replacement. Astra
+exact-ID Sonnet 5.5/high and 5.6/high smokes now pass. agy offers Sonnet 5.5;
+the 5.6 challenger is available through native Claude. The small 5.6 repair trial
+below had mixed-model telemetry and an inconsistent fixture. Astra
 6.3/high and Helium/high last passed bounded smokes on 21 December. Discovery and smoke success
 do not establish a stronger app builder. Neither the previous `gemini-4-argon-high`
 nor `gemini-pro-orchestrator-argon` is in the current agy catalog. Orchestrators
@@ -110,27 +108,25 @@ automatic ranking of the recommended settings.
 
 ## Selection reasons
 
-The current rotation is an intentional budget/experience policy, not an automatic
-"highest score wins" decision. All three existing subscriptions get useful work.
-We have not assigned made-up weights or estimated tasks per subscription.
+The table records the evidence and limits from the 1 January assessment. The
+weekly job now evaluates which workhorse to use within each rotation slot.
 
-| Choice | Why it stays in the rotation | What the metrics do and do not support |
+| Model and effort | Evidence from the 1 January review | Evidence needed for the selection |
 | --- | --- | --- |
-| Sol 6.1 / high, xhigh for harder work | The user's established workhorse, a working Codex route, and a way to reserve the interactive manager for coordination. | Its published max run is strongest on implementation among the three family reference runs and uses fewer output tokens; that does not establish the same advantage at high. |
-| Sonnet 5.5 / high | The user's trusted app builder; the dashboard implementation also completed with manager review and corrections. Its two routes share one slot; native Claude and agy both passed current bounded smokes. | The published max/fallback run leads the three selected-family reference runs on repository understanding and terminal work; Neon/xhigh exceeds its repository score. Sonnet's larger output-token/time use does not prove high is best or predict its subscription allowance. |
-| Hydrogen / high | The user reports strong practical results and wants regular use of the Gemini subscription. It receives alternating tasks, not just fallback work. | The current high row scores 37.6/54.6/59.1% and uses less output/time/API cost than Hydrogen/xhigh, with mixed capability changes. This supports retaining high as a practical starting point; the older 1.5.8 harness is not a local competence or allowance measurement. |
-| Sol 6.2 / high or xhigh | A candidate to trial, not an unannounced replacement for the user's Sol 6.1 choice. | The published rows show a promising lower-token/lower-time option, with different scores by ability. Effort differences and lack of a matched local app trial prevent a blanket upgrade conclusion. |
-| Gemini 4 Neon / high or xhigh | A public challenger; high passed a bounded smoke on 21 December and xhigh on 30 November. Hydrogen remains the user's selected worker; no representative app trial supports a replacement. | The high row exceeds Hydrogen/high on all three capabilities with fewer output tokens, but more runtime and higher API cost. Xhigh exceeds Hydrogen/xhigh on all three capabilities too. Both use older agy 1.5.8, and neither establishes subscription savings or local app competence. |
-| Astra 6.3 / high or xhigh | Offered locally; a bounded high smoke passed on 21 December. No representative app trial ran, so the user's Sol 6.1 choice and weekly assessor stay unchanged. | High exceeds the selected-family reference runs on implementation and terminal work, but trails them on repository understanding. Its lower output/time means accompany higher API cost than Sol 6.1/max. Different efforts/harnesses and no Sol 6.1/high row prevent a matched upgrade conclusion. |
-| Gemini Helium / high or xhigh | An efficiency candidate; high passed a local smoke on 21 December. Hydrogen remains the user's choice, and no representative app trial supports a replacement. | High uses less output/time/API cost than Hydrogen/high, but trails its implementation and repository scores while slightly leading terminal work. Xhigh improves implementation but still trails Hydrogen/high on repository understanding, with a different effort and reported 1.6.0 harness. Neither row establishes subscription savings or a blanket capability upgrade. |
-| Sonnet 5.6 / high or max | A new native-Claude candidate; the alias migration is not user approval to replace Sonnet 5.5. Native high passed a smoke and one small API repair trial. The latter includes Opus usage and a fixture conflict; agy still does not offer 5.6. This is insufficient to replace the trusted 5.5 choice. | High reports 51.1/51.6/58.1%; max reports 49.9/54.3/67.7%. These fallback-enabled runs improve implementation versus the selected Sonnet/max reference, with mixed repository/terminal results and lower output/time/API cost. Missing Sonnet 5.5/high, fallback and older reported harnesses prevent a matched upgrade conclusion. |
-| Opus 5.6 / high or xhigh | A stronger implementation challenger in the public data, not a fourth rotation slot. Native discovery offers it, but no direct Opus app trial or matched comparison supports replacing the user's worker or assessor. Opus usage in the Sonnet trial is unexplained auxiliary/mixed telemetry, not an isolated Opus evaluation. | High reports 53.7/57.8/64.6%; xhigh reports 54.5/58.1/66.7%, with 37.2k/59.8k output tokens and $2.06/$3.11 API cost. These fallback-enabled configurations lead the displayed implementation results, but do not establish pure-model performance, subscription savings or matched daily-setting superiority. |
+| Sol 6.1 / high | The Codex route works. The published max result is 42.5% implementation, 59.9% repository understanding and 54.0% terminal work. | No matching high score or paired app trial supports ranking the daily setting over the available Codex challengers. |
+| Sonnet 5.5 / high | Native Claude and agy both passed route checks. The earlier dashboard implementation completed with manager review and corrections. | The public run used max with model fallback. Compare a native daily setting against a viable Claude challenger and account separately for the same-model agy route. |
+| Hydrogen / high | The high row scores 37.6/54.6/59.1% and uses less output, time and API cost than Hydrogen/xhigh. | Neon/high scores higher in all three categories on the same published harness. A paired app trial can check that advantage locally and estimate the runtime tradeoff. |
+| Sol 6.2 / high or xhigh | The public rows use fewer output tokens and finish faster than Sol 6.1/max, with mixed capability scores across the suite. | Compare the intended daily settings on the same Codex version and task. |
+| Gemini 4 Neon / high or xhigh | High leads Hydrogen/high on all three published abilities with fewer output tokens, higher runtime and higher API cost. | Check correctness and runtime on the paired local task. API pricing does not measure subscription allowance. |
+| Astra 6.3 / high or xhigh | High scored 43.8% implementation and 67.2% terminal work, with 11.8k output tokens. Repository understanding was 49.7% versus Sol 6.1/max at 59.9%. | Compare locally at the intended daily settings. The public runs differ in effort and Codex version. |
+| Gemini Helium / high or xhigh | High beats Hydrogen/high on output, runtime and API cost, with lower implementation and repository scores and a slightly higher terminal score. | Check whether the efficiency advantage comes with a correctness tradeoff on workhorse tasks. |
+| Sonnet 5.6 / high or max | High reports 51.1/51.6/58.1% with fallback. The first local repair trial had a fixture conflict and unexplained Opus usage. | Run both models on the same specification and check the full model telemetry. Native 5.6 has no exact-model agy alternative in the observed catalog. |
+| Opus 5.6 / high or xhigh | The fallback-enabled xhigh run led the displayed implementation results at 54.5%. | Confirm performance and route reliability with a direct comparable app trial. The Opus entry in the Sonnet trial's usage cannot answer that comparison. |
 
-Decision for this assessment: keep the selected settings and round robin. A
-credible improvement should be tried on a bounded representative app task with
-acceptance checks, correction effort and reported usage. Record when experience,
-allowance or integration makes our choice differ from the metrics; do not hide
-that disagreement by relabelling a preference as a benchmark result.
+The 1 January pass retained the original lineup. There are no completed matched
+local trials comparing its workers with their strongest available challengers.
+The next review must resolve those comparisons where possible and publish the
+resulting choices.
 
 ## Local evidence
 
@@ -151,7 +147,7 @@ and `modelUsage` matched the exact IDs, with refusal fallback disabled. Empty
 temporary cwds, safe mode, no persistence and 50s caller deadlines were used.
 Effective effort was not echoed. The [5.6 rollout, 21 December](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)
 and [changelog through 2.1.358](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21358)
-were reviewed; aliases and medium defaults do not change the explicit 5.5/high policy.
+were reviewed. Each smoke specified its exact model ID and requested effort.
 
 One bounded Sonnet 5.6/high trial repaired a small synthetic stdlib HTTP task API:
 validation, atomic updates, revision conflicts and strict routes. It finished in
@@ -214,6 +210,5 @@ page's chart data, rather than its text-only view; unknown configurations remain
 unscored.
 
 Keep the metric categories stable while replacing individual benchmarks when
-the evidence warrants it. DeepSWE is excluded at the user's request. Retain the
-current choices when evidence is missing or inconclusive, and distinguish a
-published result, local test, user experience and a recommendation.
+the evidence warrants it. DeepSWE is excluded at the user's request. Distinguish
+published results, local tests, user experience and the selection decision.
