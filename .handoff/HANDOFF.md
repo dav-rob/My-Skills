@@ -1,9 +1,18 @@
 # Handoff — weekly model and CLI maintenance, 1 January 2027
 
+## Update after the migration
+
+The owner clarified that Scheduled Jobs itself should compare and pick current
+workhorses. Revision 4 has a model-neutral prompt and uses the existing assessor
+fields. Follow the revised maintenance procedure in `e5e1159`. The first revised
+run is due Monday 4 January at 09:00 UK. The 1 January work below is prior evidence
+only. It does not decide the next selections and its launch settings are historical.
+No comparison or extra scheduler run was started during this job correction.
+
 ## Current objective
 
-Pass complete. Preserve Sol 6.1/high (xhigh for justified escalation), Sonnet
-5.5/high, Hydrogen/high and direct Sol 6.1/xhigh weekly assessment. Work was direct;
+The 1 January pass retained Sol 6.1/high (xhigh for escalation), Sonnet 5.5/high
+and Hydrogen/high. Its assessor was Sol 6.1/xhigh. Work was direct;
 no worker-rotation dispatch, local rotation-state changes, deliberate binary or
 dependency upgrades, accounts/login changes, credits or paid fallback.
 The maintenance worker itself changed no scheduling state and sent no email
@@ -12,9 +21,9 @@ directly. Its parent session then completed the owner's scheduler migration.
 ## Scheduler handover
 
 Scheduled Jobs now owns the enabled combined weekly model and CLI-skill task.
-The saved definition preserves Codex `gpt-6.1-sol`/`xhigh`, Monday 09:00
-Europe/London, the My-Skills working directory and the full original prompt.
-It adds explicit scheduler-memory/reporting context and a 120-minute deadline.
+The initial definition preserved Monday 09:00 Europe/London and the My-Skills
+working directory. It added scheduler memory and reporting context and a
+120-minute deadline.
 The first real maintenance run completed with non-blocking research warnings,
 exit 0, a valid report and usage. Its normal notification was submitted to SMTP;
 that is not proof of inbox delivery.

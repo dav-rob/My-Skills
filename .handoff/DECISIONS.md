@@ -3,10 +3,19 @@
 Decision: Manage combined weekly model/CLI maintenance in Scheduled Jobs.
 Reason: The owner wants to inspect and adjust it in the existing Jobs dashboard.
 Alternatives considered: Keeping the Codex automation or running both schedules.
-Consequences: Preserve Monday 09:00 Europe/London and Sol 6.1/xhigh. The real
-background verification completed before enabling the replacement and pausing
-Codex. Keep its history, private scheduler memory and the independent localhost
-results page; routine maintenance must not edit its own scheduling state.
+Consequences: Monday 09:00 Europe/London. The live job settings alone select the
+assessor model and effort. The verified migration paused Codex and preserved
+its history, private scheduler memory and independent localhost results page.
+Routine maintenance leaves schedule and assessor settings to the owner.
+
+Decision: Select current workhorses based on evidence within the rotation.
+Reason: The original models persisted through repeated reports that lacked
+matched comparisons. An old choice does not decide current capability.
+Alternatives considered: Copying the leaderboard's top composite score or holding
+whenever the published settings differ from local ones.
+Consequences: The job compares credible candidates, tests real gaps under a
+bound, publishes supported changes, and reports the next test for each unresolved
+choice. Rotation order remains independent of which model fills a slot.
 
 Decision: Make mac-login a direct dedicated-Keychain workflow for unattended
 website/browser-based tool sign-in when a password manager needs a human unlock.

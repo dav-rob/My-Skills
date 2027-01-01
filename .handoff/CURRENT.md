@@ -1,19 +1,20 @@
 # Current
 
-Weekly model/CLI maintenance completed directly on 2027-01-01. Keep Sol 6.1/high
-(xhigh for justified escalation), Sonnet 5.5/high, Hydrogen/high and the direct
-Sol 6.1/xhigh weekly assessor. Rotation and local state are unchanged.
+Scheduled Jobs owns the combined Monday 09:00 Europe/London job. Revision 4
+uses model-neutral instructions. Assessor model and effort come from the job
+fields. The original Codex automation stays paused as history. The next run due
+4 January 2027 at 09:00 UK is the first run of the revised decision procedure.
+The scheduler memory lives in its private `.runtime/model-cli-maintenance/memory.md`.
 
-After that pass completed, the parent session finished the owner's requested
-scheduler migration. Scheduled Jobs now owns the enabled combined weekly task:
-Mondays 09:00 Europe/London, Codex gpt-6.1-sol/xhigh, the same My-Skills workdir
-and maintenance instructions. The verified background run completed with
-non-blocking research warnings. The original Codex automation is PAUSED; keep
-its history and do not re-enable a duplicate. Next due time was verified as
-4 January 2027 at 09:00 UK. All seven unrelated job definitions are unchanged.
-The localhost results service remains independent and healthy. Continued memory
-is in the scheduler's private `.runtime/model-cli-maintenance/memory.md`;
-the old Codex automation memory remains historical. README clarification: `9d65dc2`.
+The owner wants the job to select and publish the best supported workhorse for
+each family. Commit `e5e1159` requires matched comparisons where evidence cannot
+settle the choice, and actual publication when a replacement is supported.
+Record a reason or a concrete next test for each slot. Workhorse IDs in the table
+are the baseline for that assessment. No model trial or extra run was launched
+while fixing the job. The localhost dashboard renders the baseline and directs
+the owner to Scheduled Jobs for the assessor configuration.
+
+The 1 January maintenance results below predate that procedure change.
 
 Published normally to origin/main:
 
@@ -42,8 +43,8 @@ no relevant trigger and were not checked or changed.
 One isolated Sonnet 5.6/high API-repair trial completed; nine tests independently
 pass. It is inconclusive for replacement: the fixture conflicts on revision zero,
 and modelUsage includes Opus 5.6 despite Sonnet-only assistant events and disabled
-refusal fallback. No direct Opus or matched 5.5 app comparison ran. Preserve the
-user's choice and inspect all usage rather than calling the whole run pure Sonnet.
+refusal fallback. No direct Opus or matched 5.5 app comparison ran. Check all
+reported models in the next matched trial.
 
 Only cli-claude, cli-antigravity and model-use were explicitly audited/reinstalled,
 all eight configured paths. All three pin `87fd6094963105b8cd9c1648e245214ce8d71ee3`.
