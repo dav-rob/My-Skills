@@ -2,9 +2,18 @@
 
 Weekly model/CLI maintenance completed directly on 2027-01-01. Keep Sol 6.1/high
 (xhigh for justified escalation), Sonnet 5.5/high, Hydrogen/high and the direct
-Sol 6.1/xhigh weekly assessor. Rotation and local state are unchanged. The owner
-now runs this combined task through Scheduled Jobs; this pass changed no scheduler
-jobs or Codex automations and sent no email.
+Sol 6.1/xhigh weekly assessor. Rotation and local state are unchanged.
+
+After that pass completed, the parent session finished the owner's requested
+scheduler migration. Scheduled Jobs now owns the enabled combined weekly task:
+Mondays 09:00 Europe/London, Codex gpt-6.1-sol/xhigh, the same My-Skills workdir
+and maintenance instructions. The verified background run completed with
+non-blocking research warnings. The original Codex automation is PAUSED; keep
+its history and do not re-enable a duplicate. Next due time was verified as
+4 January 2027 at 09:00 UK. All seven unrelated job definitions are unchanged.
+The localhost results service remains independent and healthy. Continued memory
+is in the scheduler's private `.runtime/model-cli-maintenance/memory.md`;
+the old Codex automation memory remains historical. README clarification: `9d65dc2`.
 
 Published normally to origin/main:
 

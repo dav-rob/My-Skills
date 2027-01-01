@@ -1,5 +1,13 @@
 # Decisions
 
+Decision: Manage combined weekly model/CLI maintenance in Scheduled Jobs.
+Reason: The owner wants to inspect and adjust it in the existing Jobs dashboard.
+Alternatives considered: Keeping the Codex automation or running both schedules.
+Consequences: Preserve Monday 09:00 Europe/London and Sol 6.1/xhigh. The real
+background verification completed before enabling the replacement and pausing
+Codex. Keep its history, private scheduler memory and the independent localhost
+results page; routine maintenance must not edit its own scheduling state.
+
 Decision: Make mac-login a direct dedicated-Keychain workflow for unattended
 website/browser-based tool sign-in when a password manager needs a human unlock.
 Reason: The user wants reusable instructions that avoid unsuccessful autofill and

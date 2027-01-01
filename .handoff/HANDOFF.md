@@ -6,8 +6,35 @@ Pass complete. Preserve Sol 6.1/high (xhigh for justified escalation), Sonnet
 5.5/high, Hydrogen/high and direct Sol 6.1/xhigh weekly assessment. Work was direct;
 no worker-rotation dispatch, local rotation-state changes, deliberate binary or
 dependency upgrades, accounts/login changes, credits or paid fallback.
-The owner manages this combined job through Scheduled Jobs. No scheduling state
-or Codex automations were changed; no email or inbox directives were sent.
+The maintenance worker itself changed no scheduling state and sent no email
+directly. Its parent session then completed the owner's scheduler migration.
+
+## Scheduler handover
+
+Scheduled Jobs now owns the enabled combined weekly model and CLI-skill task.
+The saved definition preserves Codex `gpt-6.1-sol`/`xhigh`, Monday 09:00
+Europe/London, the My-Skills working directory and the full original prompt.
+It adds explicit scheduler-memory/reporting context and a 120-minute deadline.
+The first real maintenance run completed with non-blocking research warnings,
+exit 0, a valid report and usage. Its normal notification was submitted to SMTP;
+that is not proof of inbox delivery.
+
+Parent verification independently checked all 88 files across the four relevant
+installed skills, published commit/tree pins, unchanged recommendations, exact
+canonical dashboard HTML and one loopback listener. The three changed skills
+remain pinned at `87fd609`; unchanged cli-codex remains at `99d7730`.
+After verification the replacement was enabled and the original Codex automation
+was paused through the app tool. Both states and next run 4 January 2027 at
+09:00 UK were read back. All seven unrelated job definitions/revisions are
+unchanged. No scheduler restart, code change or network exposure was needed.
+
+The owner can edit the task in the existing Jobs dashboard. Preserve the paused
+Codex automation and its history rather than enabling a second writer. Continued
+maintenance memory is at
+`/Users/davidroberts/projects/quick-scripts/scheduled-jobs/.runtime/model-cli-maintenance/memory.md`.
+Private migration records and the verification run ID are in the scheduler's
+ignored `.runtime/weekly-model-cli-migration-20270101/`. Runtime definitions,
+tokens and prompts remain outside Git. README clarification: `9d65dc2`.
 
 ## What was done
 
@@ -117,7 +144,8 @@ None after this separate handoff commit; trust live Git status for later work.
 
 ## Relevant recent commits
 
-`86c950f`, `87fd609`; previous handoff `90c4065`.
+`86c950f`, `87fd609`, maintenance handoff `15a2f04`, scheduler README `9d65dc2`;
+previous handoff `90c4065`.
 
 ## Immediate next steps
 
