@@ -15,10 +15,9 @@ instead of opening an unattended login flow.
 On 2027-01-01, 1.6.4 help, model listing and `agy usage` JSON were rechecked. Bounded
 Hydrogen/high and Sonnet/high JSON smokes and exact-ID Hydrogen resume passed.
 Unknown-ID rejection last passed on 1.6.1 on 28 December.
-Helium/high and Neon/high last passed on 1.5.30 on 21 December;
-Neon/xhigh last passed on 1.5.18 on 30 November.
-The envelopes did not echo effective model or effort. Newer behaviors below are
-release-reported unless explicitly included in these live checks.
+On 2027-01-02, the already-installed 1.6.7 passed catalog and usage discovery.
+Its stream-json init echoed the explicitly selected Hydrogen/high and Neon/high
+slugs. Effective reasoning effort was not separately echoed.
 
 ## Model and effort
 
@@ -48,7 +47,7 @@ route rather than assuming either catalog applies. Parser acceptance is not mode
 availability from a Codex/Cursor catalog or invent model variants. Reject or
 report unsupported pairs rather than silently falling back. Report the selected
 slug and effort separately to the caller.
-The 1 January 1.6.4 catalog still offers Hydrogen, Neon and Helium through
+The 2 January 1.6.7 catalog offers Hydrogen, Neon and Helium through
 xhigh and Sonnet 5.5 through high; Sonnet 5.6 is absent from this route.
 
 ## Headless invocation
@@ -103,6 +102,16 @@ Set `--print-timeout` explicitly: this installed help reports default `0s`
 external deadline and reap owned children on cancellation. Pass arguments as an
 array, not interpolated shell code. Close stdin unless intentionally maintaining
 a streaming session.
+On 1.6.6+, pass a nonnegative timeout. On 1.6.7, a negative duration stops with
+exit 2 before inference. Exit 2 also applies when print flags precede `models`
+or `agents`; run discovery subcommands separately from print mode.
+
+For a local, unattended edit with a known test command, use `accept-edits`,
+terminal sandboxing and an exact, session-only `permissions.allow` command rule
+via `--settings`. Tell the worker to use native file tools for discovery and
+reserve the terminal for that command. Explicit ask/deny rules still matter.
+`--settings '{"useG1Credits":false,"modelProvider":""}'` keeps a subscription
+invocation off AI-credit overage and the direct Gemini API provider.
 
 Save `conversation_id` durably as soon as it appears on an `init` event, in
 `step_update.conversation_id`, or in the terminal `result`, together with the working
@@ -153,6 +162,11 @@ For stream-json the terminal envelope is `event: "result"` with the result under
 were denied. Preserve the provider outcome separately and report the task as
 blocked/incomplete when a required action was denied. Assess unrelated denials
 against the requested outcome rather than failing every warning automatically.
+On 1.6.7, both Hydrogen/high and Neon/high returned exit 0, `SUCCESS`, an empty
+response and a command denial in a bounded app task. A fresh pair with an exact
+unit-test command grant and native file tools completed with no denials. Both
+patches passed the independent acceptance checks. Review the task outcome and
+denials alongside the terminal result.
 
 Exit statuses seen on 1.4.0: 0 success; 1 a rejection by the CLI before any request
 (invalid or contradictory model/effort, unknown `--agent`); 2 a print-mode usage error
@@ -222,10 +236,16 @@ and [1.5.8, 13 November 2026](https://antigravity.google/docs/changelog/#rel-cli
 Reviewed 2026-11-30: [1.5.13, 19 November](https://antigravity.google/docs/changelog/#rel-cli-1.5.13),
 [1.5.14, 20 November](https://antigravity.google/docs/changelog/#rel-cli-1.5.14),
 and [1.5.16, 24 November 2026](https://antigravity.google/docs/changelog/#rel-cli-1.5.16).
-Reviewed 2027-01-01 against primary `agy changelog`, which reaches 1.6.7;
-the installed binary is 1.6.4 and the [public changelog](https://antigravity.google/docs/changelog/#rel-cli-1.5.30)
-still stops at CLI 1.5.30 (12 December). Later CLI release dates were not supplied.
-Only notes through installed 1.6.4 inform current behavior. Version 1.6.2 reports
+Reviewed 2027-01-02 against `agy changelog` and the
+[public 1.6.7 notes, 31 December 2026](https://antigravity.google/docs/changelog/#rel-cli-1.6.7).
+Version 1.6.5 reports faster headless streaming, model quota-bucket metadata for
+custom status lines and quota lookup after a profile email lookup fails. Version
+1.6.6 reports retaining known resume IDs in early error envelopes, classifying
+location eligibility failures as non-retryable and handling symlinked workspaces
+in accept-edits mode. Version 1.6.7 improves content-filter diagnostics and
+workspace-write decisions in Auto. Its swarm prompt discourages automatic
+model switching after quota errors. These release-reported edges were not
+induced. Version 1.6.2 reports
 print-mode error/near-immediate-completion hang fixes, slash commands honoring
 `--print-timeout`, and preserving an explicit `--model` after other setting changes.
 Version 1.6.4 also reports rejecting incompatible shared servers and falling back
