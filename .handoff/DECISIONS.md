@@ -106,14 +106,17 @@ exact leaf/parent preflight. Source metadata and pins are preserved; native list
 may still show scope/name. Traversal and multi-component identities aren't stripped.
 
 Decision: Keep model coordination as one instruction-only round-robin skill.
-Reason: The user wants simple predictable use of Sol, Sonnet and Hydrogen across
-existing subscriptions, with whichever interactive model serving as manager.
+Reason: The user wants predictable alternation across the OpenAI, Anthropic and
+Google subscriptions, with whichever interactive model is present as manager.
 Alternatives considered: Per-task score optimization, fixed strongest-model use,
-or treating Hydrogen only as a failover.
-Consequences: Exclude the manager's family from normal workers; Sonnet's two CLI
-routes share one slot. Bounded recovery/fallback ends with the manager working
-directly. Dated model/effort choices and weekly maintenance are references;
-local session/rotation state is not committed. No new dispatcher/runtime engine.
+or treating the Google worker as a failover.
+Consequences: Exclude the manager's family from normal workers. Routes for the
+same family share one slot. The existing local rotation keys remain stable when
+a recommendation changes. A configured alternative model is available for a
+family-default assignment. An explicit exact-model request needs that same model.
+Bounded fallback ends with the manager working directly. The dated reference
+contains the current IDs and efforts. Local session and rotation state stays
+outside Git.
 
 Decision: Use current Artificial Analysis coding evaluations as the discovery hub.
 Reason: Individual benchmark relevance changes quickly; the user excludes DeepSWE.

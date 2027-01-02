@@ -75,4 +75,15 @@ events named Sonnet while modelUsage also included Opus, despite disabled refusa
 fallback; the extra model's purpose is unknown.
 Conclusion: Align contracts/tests before future comparisons and preserve complete
 modelUsage. Do not call this a clean correctness comparison or pure Sonnet run,
-or infer the extra model was a refusal fallback. Keep the user's choice.
+or infer the extra model was a refusal fallback. Use the later verified pair
+for the Anthropic workhorse decision.
+
+What was tried: Standalone agy 1.6.7 app edits in accept-edits mode without an
+explicit test-command grant.
+Why: Compare Hydrogen and Neon at high effort with unchanged user permissions.
+What happened: Both runs returned exit 0 and SUCCESS with an empty answer,
+denied command and no patch. Both fresh copies passed the acceptance checks
+after allowing one exact test command through session-only settings and using
+native file tools for the rest.
+Conclusion: Check the outcome independently. Preserve approval policy and use
+the narrow test grant for the next pair.
