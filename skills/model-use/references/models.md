@@ -1,30 +1,24 @@
 # Current workhorses
 
-Assessed: 2027-01-01. The three entries below are the baseline from that review.
-The next scheduled review will reassess each worker against a credible available
-challenger under the [weekly maintenance procedure](maintenance.md).
+Assessed: 2027-01-02. The daily settings below fill the existing three
+family slots. See the [weekly maintenance procedure](maintenance.md) for how
+they are assessed.
 
 | Family / role | Preferred route and exact model | Effort | Route fallback |
 | --- | --- | --- | --- |
-| Sol worker | `codex`: `gpt-6.1-sol` | `high`; `xhigh` for a justified escalation | Other eligible worker, then manager |
-| Sonnet worker | `claude`: `claude-sonnet-5-5` | `high` | `agy`: `claude-sonnet-5-5-high`, effort `high`; then other eligible worker, then manager |
-| Hydrogen worker | `agy`: `gemini-4-hydrogen-high` | `high` | Other eligible worker, then manager |
+| OpenAI worker | `codex` with `gpt-6.3-astra` | `high` | Other eligible family, then manager |
+| Anthropic worker | `claude` with `claude-opus-5-6` | `high` | For family-default assignments, `agy` with `claude-sonnet-5-5-high` at `high` as a different model within this slot. Then other eligible family, then manager. |
+| Google worker (provisional) | `agy` with `gemini-4-hydrogen-high` | `high` | Other eligible family, then manager |
 
-Locally offered candidates include `gpt-6.3-astra` and `gpt-6.2-astra` via Codex,
-and `gemini-helium-high`/`gemini-helium-xhigh` via agy. Claude resolves `sonnet`
-and `opus` to `claude-sonnet-5-6` and `claude-opus-5-6`. Native authentication and
-exact-ID Sonnet 5.5/high and 5.6/high smokes now pass. agy offers Sonnet 5.5;
-the 5.6 challenger is available through native Claude. The small 5.6 repair trial
-below had mixed-model telemetry and an inconsistent fixture. Astra
-6.3/high and Helium/high last passed bounded smokes on 21 December. Discovery and smoke success
-do not establish a stronger app builder. Neither the previous `gemini-4-argon-high`
-nor `gemini-pro-orchestrator-argon` is in the current agy catalog. Orchestrators
-are different configurations, not exact-model substitutes. Escalation does not
-replace the interactive manager or add ordinary rotation slots.
+Pin the exact ID and requested effort. Codex advertises low as the Astra 6.3
+default, and Claude 5.6 aliases may start at medium. An exact Opus 5.6 request
+has no same-model agy route in the observed catalog. Sonnet 5.5 via agy remains
+the explicit alternative for an Anthropic family assignment. Ordinary rotation
+follows the [family order](../SKILL.md#round-robin).
 
 ## Published scores
 
-Checked 1 January 2027 against the [Artificial Analysis coding-agent board](https://artificialanalysis.ai/agents/coding-agents),
+Checked 2 January 2027 against the [Artificial Analysis coding-agent board](https://artificialanalysis.ai/agents/coding-agents),
 Coding Agent Index v2.1. Scores below are published agent runs, not local test
 results. Higher scores are better; compare models within a column, not raw
 percentages across columns with different tasks and scoring.
@@ -36,11 +30,11 @@ snapshot was needed. The 28 December delta records the last material revisions
 to Hydrogen/Neon and four selected Sonnet/Opus 5.6 rows.
 
 Hydrogen/Neon use agy 1.5.8, Helium uses reported 1.6.0, and Astra uses Codex
-0.174.0; installed versions are agy 1.6.4 and Codex 0.180.0. AA reports Claude
+0.174.0; installed versions are agy 1.6.7 and Codex 0.180.0. AA reports Claude
 Code 2.1.351 for Sonnet 5.6 and 2.1.348 for Opus 5.6, earlier than their
 [public rollout in 2.1.354, 21 December](https://github.com/anthropics/claude-code/releases/tag/v2.1.354).
 Keep those reported harness versions distinct from installed 2.1.358. No run dates
-were supplied; 1 January is this check date, not an evaluation date.
+were supplied; 2 January is this check date, not an evaluation date.
 
 ### Coding abilities
 
@@ -108,89 +102,72 @@ automatic ranking of the recommended settings.
 
 ## Selection reasons
 
-The table records the evidence and limits from the 1 January assessment. The
-weekly job now evaluates which workhorse to use within each rotation slot.
-
-| Model and effort | Evidence from the 1 January review | Evidence needed for the selection |
+| Family | Decision | Supporting evidence |
 | --- | --- | --- |
-| Sol 6.1 / high | The Codex route works. The published max result is 42.5% implementation, 59.9% repository understanding and 54.0% terminal work. | No matching high score or paired app trial supports ranking the daily setting over the available Codex challengers. |
-| Sonnet 5.5 / high | Native Claude and agy both passed route checks. The earlier dashboard implementation completed with manager review and corrections. | The public run used max with model fallback. Compare a native daily setting against a viable Claude challenger and account separately for the same-model agy route. |
-| Hydrogen / high | The high row scores 37.6/54.6/59.1% and uses less output, time and API cost than Hydrogen/xhigh. | Neon/high scores higher in all three categories on the same published harness. A paired app trial can check that advantage locally and estimate the runtime tradeoff. |
-| Sol 6.2 / high or xhigh | The public rows use fewer output tokens and finish faster than Sol 6.1/max, with mixed capability scores across the suite. | Compare the intended daily settings on the same Codex version and task. |
-| Gemini 4 Neon / high or xhigh | High leads Hydrogen/high on all three published abilities with fewer output tokens, higher runtime and higher API cost. | Check correctness and runtime on the paired local task. API pricing does not measure subscription allowance. |
-| Astra 6.3 / high or xhigh | High scored 43.8% implementation and 67.2% terminal work, with 11.8k output tokens. Repository understanding was 49.7% versus Sol 6.1/max at 59.9%. | Compare locally at the intended daily settings. The public runs differ in effort and Codex version. |
-| Gemini Helium / high or xhigh | High beats Hydrogen/high on output, runtime and API cost, with lower implementation and repository scores and a slightly higher terminal score. | Check whether the efficiency advantage comes with a correctness tradeoff on workhorse tasks. |
-| Sonnet 5.6 / high or max | High reports 51.1/51.6/58.1% with fallback. The first local repair trial had a fixture conflict and unexplained Opus usage. | Run both models on the same specification and check the full model telemetry. Native 5.6 has no exact-model agy alternative in the observed catalog. |
-| Opus 5.6 / high or xhigh | The fallback-enabled xhigh run led the displayed implementation results at 54.5%. | Confirm performance and route reliability with a direct comparable app trial. The Opus entry in the Sonnet trial's usage cannot answer that comparison. |
+| OpenAI | Use Astra 6.3/high | Both patches passed 11 checks. Astra put protocol validation in the command layer and held the stock lock only for replay and update work. It used 21.5% fewer reported output tokens and finished 16.90s sooner. Its AA high row leads the other catalogued Codex high configurations on implementation. Sol 6.1/max has a stronger repository-understanding score, and its daily high setting has no comparable public row. |
+| Anthropic | Use Opus 5.6/high | Both patches passed 11 checks. Opus kept HTTP-style statuses out of the store, used 8.3% fewer reported output tokens and finished 12.09s sooner. Its public high result leads Sonnet 5.6/high and Fable 5.2/high in implementation. Published Claude runs use default fallback, Sonnet 5.5/high is unscored, and Opus's local reported list-price cost was higher. |
+| Google | Keep Hydrogen/high provisionally | Both passed 11 checks. Hydrogen used 22.6% fewer reported output tokens and finished 57.46s sooner. Published Neon/high scores higher on all three abilities on the same older harness and uses fewer output tokens there. The local trial did not distinguish correctness. |
 
-The 1 January pass retained the original lineup. There are no completed matched
-local trials comparing its workers with their strongest available challengers.
-The next review must resolve those comparisons where possible and publish the
-resulting choices.
+Astra 6.3/high also leads its own xhigh configuration on published implementation
+and terminal work at lower reported output and time. Opus 5.6/xhigh buys a
+0.8 percentage-point public implementation gain over high with 22.6k more
+reported output tokens and 6.1 minutes longer agent time per task. High is
+the daily recommendation in both cases. The challenger screen also considered
+Astra 6.2/high, Sol 6.2/high, Sonnet 5.6/high, Fable 5.2/high, Carbon/high
+and Helium/high. The local trial evaluates single-model configurations.
+
+For the next Google comparison, run Hydrogen/high and Neon/high via the same
+installed agy version on a multi-module app repair that fixes filtered cursor
+pagination. Independently check stable ordering with tied sort keys, filter
+changes, empty pages and compatibility with existing unfiltered requests.
+Choose on correctness and codebase fit, using runtime and output on ties.
 
 ## Local evidence
 
-The 2027-01-01 pass found Codex 0.180.0, Claude Code 2.1.358 and agy 1.6.4.
-Maintenance did not install/upgrade binaries, log in or change accounts/global settings.
-Codex app-server returned nine models with no next page; Sol 6.1/high/xhigh remain
-supported and quota lookup passed. Astra 6.3 still defaults to low. No changed
-Codex route required another inference check; its 28 December Sol/high smoke
-passed on the same binary. The [0.180.0 notes, 23 December](https://github.com/openai/codex/releases/tag/rust-v0.180.0)
-remain the latest stable release reviewed. No Cursor/OpenCode trigger was found.
+Each pair received identical starter files and the same inventory-app change
+covering atomic batch reservation, validation, concurrent stock updates and
+idempotent request replay. The assessor verified three supplied and eight independent
+checks against a reference implementation before launching. Seven independent
+checks reject the unmodified fixture. Both suites were then run on each
+workspace outside the agent. The assessor made no corrections to passing patches.
 
-Claude authentication now returns exit 0 and `loggedIn: true`, without a login
-action in this pass. Discovery includes the exact Sonnet 5.5 ID and Sonnet/Opus
-5.6 aliases, with low through max effort. Native Sonnet 5.5/high and 5.6/high
-no-tools smokes returned `MODEL_USE_OK`, exit 0, `is_error: false`, terminal reason
-`completed` and 12 output tokens each in 3.27s/2.35s. Startup, assistant metadata
-and `modelUsage` matched the exact IDs, with refusal fallback disabled. Empty
-temporary cwds, safe mode, no persistence and 50s caller deadlines were used.
-Effective effort was not echoed. The [5.6 rollout, 21 December](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)
-and [changelog through 2.1.358](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21358)
-were reviewed. Each smoke specified its exact model ID and requested effort.
+| Exact model / requested effort | CLI | Terminal result | Supplied + independent checks | Wall time | Reported output tokens |
+| --- | --- | --- | --- | --- | --- |
+| `gpt-6.1-sol` / high | Codex 0.180.0 | Exit 0, turn.completed | 3/3 + 8/8 | 95.05s | 2,849 |
+| `gpt-6.3-astra` / high | Codex 0.180.0 | Exit 0, turn.completed | 3/3 + 8/8 | 78.15s | 2,236 |
+| `claude-sonnet-5-5` / high | Claude Code 2.1.358 | Exit 0, completed | 3/3 + 8/8 | 59.44s | 6,090 |
+| `claude-opus-5-6` / high | Claude Code 2.1.358 | Exit 0, completed | 3/3 + 8/8 | 47.35s | 5,587 |
+| `gemini-4-hydrogen-high` / high | agy 1.6.7 | Exit 0, SUCCESS | 3/3 + 8/8 | 60.27s | 11,609 |
+| `gemini-4-neon-high` / high | agy 1.6.7 | Exit 0, SUCCESS | 3/3 + 8/8 | 117.73s | 14,997 |
 
-One bounded Sonnet 5.6/high trial repaired a small synthetic stdlib HTTP task API:
-validation, atomic updates, revision conflicts and strict routes. It finished in
-70.82s with exit 0 and successful terminal result. An independent rerun passed
-all nine tests, including the concurrent revision check. No manager code correction
-was made. However, the supplied test expected revision zero to return 409 while
-the task required a positive revision; the model disclosed that it followed the
-test. A direct store check confirms this unresolved fixture/spec disagreement.
-This is not a clean correctness comparison or a broad app-building evaluation.
-All assistant events named Sonnet 5.6, but `modelUsage` also included Opus 5.6:
-Sonnet 5,651 output tokens/$0.1284749 and Opus 2,775/$0.108464 at reported list-price
-cost basis. The reason for the extra model is unverified; do not call the whole
-run pure Sonnet or infer subscription charges. One Bash write was denied and the
-worker recovered through file tools; no required action remained denied. An initial
-invocation was rejected before tools were granted because the prompt followed
-`--allowedTools` without `--`; the separated form succeeded. The trial used safe
-mode, no persistence, acceptEdits, restricted tools, refusal fallback disabled and
-an external 180s deadline. No model replacement follows from this mixed evidence.
+Codex used workspace-write, approval never, ephemeral sessions and disabled
+web search. Callers pinned both model and effort. Claude used safe mode,
+acceptEdits, restricted tools, no session persistence and disabled refusal
+fallback. Startup, assistant events and full modelUsage each named only the
+requested Claude model. Command denials did not block either final patch or its
+supplied test run. Reported list-price cost was $0.1201 for Sonnet and $0.2097
+for Opus. The earlier 1 January Sonnet 5.6 trial had a conflicting revision-zero
+check and extra Opus usage. It is excluded from the matched results.
 
-agy model listing and JSON usage reads pass. The 1.6.4 catalog offers Hydrogen,
-Neon and Helium through xhigh and Sonnet 5.5 through high; Sonnet 5.6 is absent.
-Hydrogen/high and Sonnet 5.5/high returned `MODEL_USE_OK`, exit 0, `SUCCESS`, usage
-and no early-stop reason or denied actions: 177/9.33 and 12/5.88 output tokens/wall
-seconds. Fresh-process exact-ID Hydrogen resume recalled the prior marker
-(246 reported output tokens/6.53s; counters may be cumulative). These checks used
-empty temporary cwds, `--no-server`, plan mode, terminal sandboxing, 35s print and
-50s caller deadlines. Effective model/effort were not echoed. Unknown-ID rejection
-last passed on 1.6.1 on 28 December. Astra, Helium and Neon/high smokes last passed
-on 21 December; none is a local competence or allowance measurement.
+The initial agy pair had a headless command denial in both runs. Exit 0 and
+SUCCESS accompanied an empty response and no patch. A bounded fresh pair used
+standalone accept-edits with terminal sandboxing, an explicit grant for the one
+unit-test command and session-only AI-credit overage disabled. Both retry runs
+completed without denials. Each init envelope identified the requested slug.
+Effective reasoning effort was not independently echoed by any CLI. All attempts
+used external deadlines of 180s, with a 170s print limit on agy. The timings
+come from one completed run per model on one task. Subscription throughput
+remains unknown.
 
-Primary `agy changelog`, checked 1 January, reaches 1.6.7 while the
-[public changelog](https://antigravity.google/docs/changelog/#rel-cli-1.5.30)
-still stops at CLI 1.5.30. Later release dates were not supplied. Only notes through
-installed 1.6.4 apply locally: print completion/error and slash-timeout fixes,
-explicit-model retention, permission precedence, error retryability, headless
-session visibility and shared-server compatibility. Failure/permission/visibility
-edges were release-reviewed, not induced; exact-ID resume was exercised.
-
-The published capability and efficiency tables are unchanged. Missing matched
-Sol 6.1/high/xhigh, Sonnet 5.5/high and agy-Sonnet scores remain unknown. Default
-model fallback, CLI failover and ordinary round robin remain separate. Allowance
-is point-in-time feedback, not a tasks-per-subscription forecast; no effective-effort
-or subscription-budget measurement was invented.
+Catalog and quota discovery passed on Codex and agy, and Claude subscription
+authentication and model discovery passed. The previously installed Codex 0.180.0
+and Claude 2.1.358 remained in place. Antigravity 1.6.7 was already installed.
+The relevant primary notes were reviewed for
+[Codex 0.180.0, 23 December](https://github.com/openai/codex/releases/tag/rust-v0.180.0),
+[Claude 2.1.358, 24 December](https://github.com/anthropics/claude-code/releases/tag/v2.1.358),
+[Anthropic's Opus and Sonnet 5.6 release](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+and [agy 1.6.7, 31 December](https://antigravity.google/docs/changelog/#rel-cli-1.6.7).
+No relevant Cursor or OpenCode trigger surfaced.
 
 ## Assessment sources
 

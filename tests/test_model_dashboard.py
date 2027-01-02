@@ -30,7 +30,8 @@ Keep the model the user is talking to as project manager. It verifies the work.
 | Claude / Anthropic | Sol → Hydrogen |
 | Gemini / Google | Sol → Sonnet |
 
-Sonnet is one slot with two routes. Hydrogen gets ordinary work, not just failovers.
+Each family gets one slot even when it has multiple CLI routes.
+Every worker family gets ordinary work through the rotation.
 
 ## Assign and verify
 Require the CLI's successful terminal result and verify the work.
@@ -140,6 +141,8 @@ class HealthyRenderingTests(DashboardCase):
             "Codex / OpenAI",
             "Sonnet → Hydrogen",
             "Sol → Sonnet",
+            "One slot per family",
+            "Every worker gets real work",
             "Monday at 09:00 London",
             "Allowance is not measured",
             "Local and private",

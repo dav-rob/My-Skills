@@ -43,8 +43,8 @@ MODELS_REL = ("skills", "model-use", "references", "models.md")
 BEHAVIOUR_RULES = (
     ("The manager stays accountable", "Keep the model the user is talking to", 2),
     ("The manager is identified by model family", "Identify the manager by", 1),
-    ("One slot, two routes", "Sonnet is one slot", 1),
-    ("Every worker gets real work", "Hydrogen gets ordinary work", 1),
+    ("One slot per family", "Each family gets one slot", 1),
+    ("Every worker gets real work", "Every worker family gets ordinary work", 1),
     ("Work is verified", "Require the CLI's successful terminal result", 1),
     ("Fail over once", "Make at most one pass", 1),
     ("The manager is the last resort", "If all eligible workers are unavailable", 1),

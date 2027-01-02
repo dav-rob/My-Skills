@@ -125,10 +125,11 @@ skillstrap.sh install dav-rob/My-Skills gh-chat
 ## Model use
 
 [`model-use`](skills/model-use/SKILL.md) keeps the interactive model as project
-manager and alternates substantial coding tasks between the other two families:
-Codex uses Sonnet/Hydrogen, Claude uses Sol/Hydrogen, and Gemini uses Sol/Sonnet.
-Sonnet's Claude and Antigravity routes share one rotation slot. Unavailable routes
-fall through once; if all eligible workers are blocked, the manager works directly
+manager and alternates substantial coding tasks between the other two families.
+Codex alternates Anthropic and Google, Claude alternates OpenAI and Google,
+and Gemini alternates OpenAI and Anthropic. Multiple routes share their family's
+rotation slot. Unavailable routes fall through once. If all eligible workers are
+blocked, the manager works directly
 when its own allowance permits. Small edits can stay with the manager.
 
 ```sh

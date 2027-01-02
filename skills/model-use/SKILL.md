@@ -1,6 +1,6 @@
 ---
 name: model-use
-description: Coordinate app building and debugging with round-robin Sol, Sonnet and Gemini Hydrogen workers, CLI-route failover, and project-manager fallback when workers are unavailable.
+description: Coordinate app building and debugging with round-robin OpenAI, Anthropic and Google workers, CLI-route failover, and project-manager fallback when workers are unavailable.
 ---
 
 # Model use
@@ -20,19 +20,22 @@ route failure is handled separately below.
 
 | Project manager | New-task rotation (repeat) |
 | --- | --- |
-| Codex / OpenAI | Sonnet → Hydrogen → Sonnet → Hydrogen → … |
-| Claude / Anthropic | Sol → Hydrogen → Sol → Hydrogen → … |
-| Gemini / Google | Sol → Sonnet → Sol → Sonnet → … |
+| Codex / OpenAI | Anthropic → Google → Anthropic → Google → … |
+| Claude / Anthropic | OpenAI → Google → OpenAI → Google → … |
+| Gemini / Google | OpenAI → Anthropic → OpenAI → Anthropic → … |
 
-Identify the manager by its model family, not its CLI: Claude in Antigravity is
-still a Claude manager. Other managers can cycle Sol → Sonnet → Hydrogen.
-Sonnet is one slot with two routes, Claude CLI then Antigravity; two routes do
-not give it twice as many turns. Hydrogen gets ordinary work, not just failovers.
+Identify the manager by its model family. Claude in Antigravity is still an
+Anthropic manager. Other managers can cycle OpenAI → Anthropic → Google.
+Each family gets one slot even when it has multiple CLI routes.
+Every worker family gets ordinary work through the rotation.
 
 Keep the next-family pointer in the project's existing local task ledger, or
 use `.model-use/state.json` as local state excluded from commits. Only the manager
 writes it. Remember the pointer separately for each manager family so changing
-the interactive manager does not restart every rotation. A minimal initial state:
+the interactive manager does not restart every rotation. In existing state files,
+keep the keys `sol`, `sonnet` and `hydrogen` for OpenAI, Anthropic and Google
+respectively. They identify slots independently of the selected worker. Minimal
+initial state:
 
 ```json
 {"next":{"sol":"sonnet","sonnet":"sol","hydrogen":"sol"},"unavailable":{}}
@@ -68,9 +71,12 @@ events, exit 0 alone and a worker's assertion are insufficient.
 ## Fail over once, then use the manager
 
 For an unavailable route, try its configured alternative route, then the other
-worker family. Make at most one pass through the eligible routes per task; don't
-wrap the CLI's own retries in an endless retry loop. Before resuming or switching,
-stop/reap the owned process, inspect partial changes and carry progress forward.
+worker family. When a family default has an explicitly listed alternative model,
+record its exact ID if used. For an explicit exact-model request, only try an
+alternative route that offers that model. Make at most one pass through the
+eligible routes per task and respect the CLI's own retry budget. Before resuming
+or switching, stop/reap the owned process, inspect partial changes and carry
+progress forward.
 Resume the exact session on the same route when supported; another CLI gets a
 handoff, not a foreign session ID.
 
